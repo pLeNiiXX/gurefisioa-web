@@ -1,0 +1,26 @@
+---
+import Legal from '../components/Legal.astro';
+import { SITE } from '../data/site';
+---
+<Legal title="Política de privacidad | Gure Fisioa" description="Cómo trata Gure Fisioa tus datos personales y de salud cuando pides cita o te atendemos, y cómo ejercer tus derechos." path="/politica-de-privacidad/" h1="Política de privacidad" actualizado="30 de septiembre de 2026">
+  <h2>Quién es el responsable</h2>
+  <p>{SITE.titular} (NIF {SITE.nif}), {SITE.calle}, {SITE.cp} {SITE.localidad}. Correo: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. Teléfono: {SITE.telefono}.</p>
+  <h2>Qué datos tratamos</h2>
+  <p>Esta web no tiene formularios que envíen datos a ningún servidor. Tratamos los datos que nos das tú cuando pides cita por teléfono, WhatsApp o correo, y los que se recogen durante la asistencia:</p>
+  <ul>
+    <li>Datos de contacto: nombre, teléfono y correo.</li>
+    <li>El motivo de consulta y los datos de salud necesarios para atenderte, que forman tu historia clínica.</li>
+  </ul>
+  <h2>Para qué y con qué base legal</h2>
+  <ul>
+    <li>Gestionar tus citas y enviarte recordatorios: tu solicitud y nuestra relación contigo.</li>
+    <li>Prestarte la asistencia sanitaria y llevar tu historia clínica: la prestación de asistencia sanitaria (art. 9.2.h del RGPD) y las obligaciones de la Ley 41/2002, de autonomía del paciente.</li>
+    <li>Responder a tus consultas: tu consentimiento al escribirnos.</li>
+  </ul>
+  <h2>Cuánto tiempo</h2>
+  <p>Los datos de contacto, mientras dure la relación y después durante los plazos legales. La historia clínica, como mínimo cinco años desde el alta de cada proceso, como exige la Ley 41/2002.</p>
+  <h2>A quién se comunican</h2>
+  <p>No cedemos tus datos a terceros salvo obligación legal. Algunos proveedores nos prestan servicios con acceso a datos, con el contrato de encargo que exige la ley: por ejemplo, la agenda de citas. Si eliges escribirnos por WhatsApp, esa conversación pasa también por los servidores de WhatsApp (Meta), según sus condiciones.</p>
+  <h2>Tus derechos</h2>
+  <p>Puedes pedir acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a <a href={`mailto:${SITE.email}`}>{SITE.email}</a> o en la clínica. Si crees que no hemos atendido bien tu solicitud, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
+</Legal>

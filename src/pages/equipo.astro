@@ -1,0 +1,273 @@
+---
+// Historia y equipo (antes /conocenos/, que redirige aquí con 301). Cada persona tiene su ancla (#asier, #june…)
+// y su nodo Person en el schema: es lo que da autoridad a una web de salud (E-E-A-T).
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Manos from '../components/Manos.astro';
+import Icono from '../components/Icono.astro';
+import pasillo from '../assets/fotos/pasillo-titulos.jpg';
+import asierFoto from '../assets/fotos/asier-titulos.jpg';
+import { EQUIPO } from '../data/equipo';
+import { personaNode } from '../lib/seo';
+
+const path = '/equipo/';
+const crumbs = [{ name: 'Equipo', path }];
+---
+<Base
+  title="Nuestro equipo y nuestra historia | Gure Fisioa Basauri"
+  description="Asier, Patxi, June, Aitor y Jaime (fisioterapia), Annie (psicología), Guillermo (entrenamiento) y Laura. Quiénes son y cómo nació Gure Fisioa en Basauri."
+  path={path}
+  crumbs={crumbs}
+  pageType="AboutPage"
+  schema={EQUIPO.map(personaNode)}
+>
+  <PageHero
+    crumbs={crumbs}
+    h1="Equipo e historia de Gure Fisioa"
+    titular="*Gure* quiere decir nuestro"
+    entradilla="Una clínica familiar de Basauri que nació a la vez que la hija de Laura y Asier. Hoy son ocho, y a todos los llaman por su nombre."
+    foto={asierFoto}
+    fotoAlt="Asier Gutiérrez, fundador de Gure Fisioa, con los brazos cruzados junto a sus títulos"
+    fotoPos="42% 40%"
+    sinAcciones
+  />
+
+  <section class="seccion banda--tinta" aria-labelledby="origen-t" data-manos-fijo>
+    <div class="contenedor origen">
+      <div class="origen__dibujo">
+        <Manos trazar id="manos-equipo" alt="Dibujo del logo de Gure Fisioa: dos manos que forman un corazón alrededor de unos pies de bebé" />
+      </div>
+      <div class="origen__texto">
+        <h2 id="origen-t" class="t-1" data-palabras>Unas manos y unos <em>pies</em>.</h2>
+        <div class="texto t-lead origen__parrafos" data-revela>
+          <p>Asier es fisioterapeuta desde 2006. Laura venía de catorce años en el mundo de la suplementación deportiva. Son pareja, y cuando nació su hija decidieron abrir su propia clínica en Basauri.</p>
+          <p>La llamaron Gure Fisioa, «nuestro fisio». Su logo son dos manos que forman un corazón alrededor de unos pies muy pequeños.</p>
+          <p>La idea no ha cambiado: sesiones de una hora, alguien que te explica lo que tienes y una recepción donde te conocen por tu nombre. Lo resume Laura mejor que nadie:</p>
+        </div>
+        <blockquote class="origen__cita" data-revela style="--i:1">
+          <p>«Nuestro sello es la calidad humana y la empatía por los demás. Bienvenidos a vuestra casa.»</p>
+          <footer class="t-s t-2o">Laura Llanes, cofundadora</footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion banda--blanco" aria-labelledby="equipo-t">
+    <div class="contenedor">
+      <h2 id="equipo-t" class="t-1 equipo__titulo" data-palabras>Quién te <em>trata</em>.</h2>
+      <div class="equipo">
+        {
+          EQUIPO.map((p) => (
+            <article id={p.id} class="perfil">
+              <div class="perfil__foto" data-revela>
+                <Image src={p.foto} alt={`${p.nombre} ${p.apellidos}, de Gure Fisioa`} widths={[360, 540, 720]} sizes="(max-width: 860px) 60vw, 26vw" />
+              </div>
+              <div class="perfil__texto" data-revela style="--i:1">
+                <p class="perfil__rol t-xs">{p.rol}</p>
+                <h3 class="t-2">
+                  {p.nombre} {p.apellidos}
+                  {p.apodo && <span class="perfil__apodo"> «{p.apodo}»</span>}
+                </h3>
+                <div class="texto perfil__historia">
+                  {p.historia.map((h) => (
+                    <p>{h}</p>
+                  ))}
+                </div>
+                {p.cita && (
+                  <blockquote class="perfil__cita">
+                    <p>«{p.cita}»</p>
+                  </blockquote>
+                )}
+                {p.formacion && (
+                  <ul class="perfil__formacion t-s">
+                    {p.formacion.map((f) => (
+                      <li>{f}</li>
+                    ))}
+                  </ul>
+                )}
+                {p.trata && (
+                  <p class="perfil__trata">
+                    {p.trata.map((t) => (
+                      <a class="enlace-flecha" href={t.href}>
+                        {t.label} <Icono nombre="arrow-up-right" />
+                      </a>
+                    ))}
+                  </p>
+                )}
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion banda--niebla" aria-labelledby="clinica-t">
+    <div class="contenedor clinica">
+      <div class="foto clinica__foto" data-revela>
+        <Image src={pasillo} alt="Pasillo de Gure Fisioa con los títulos del equipo enmarcados en la pared y una puerta de cristal con el dibujo de las manos" widths={[640, 960, 1400]} sizes="(max-width: 900px) 92vw, 55vw" data-paralaje="8" />
+      </div>
+      <div class="clinica__texto">
+        <h2 id="clinica-t" class="t-2" data-palabras>Uribarri 6, en <em>Arizgoiti</em>.</h2>
+        <div class="texto t-lead" data-revela>
+          <p>Un bajo en Arizgoiti, junto al ambulatorio Basauri-Ariz: los títulos del equipo en la pared del pasillo y las manos del logo grabadas en el cristal de la puerta.</p>
+          <p>Atendemos en castellano y en euskera: estamos en el programa municipal <span lang="eu">Euskaraz barra-barra</span>.</p>
+        </div>
+        <a class="boton boton--tinta" href="/cita/" data-revela style="--i:1" data-magnetico>Pide cita <Icono nombre="arrow-right" /></a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .origen {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(40px, 7vw, 128px);
+    align-items: center;
+  }
+  .origen__dibujo {
+    color: var(--agua-claro);
+    max-width: 520px;
+    width: 100%;
+    justify-self: center;
+  }
+  .origen__texto h2 {
+    max-width: 11ch;
+  }
+  .origen__parrafos {
+    margin-top: 28px;
+    color: var(--sobre-oscuro);
+  }
+  .origen__cita {
+    margin-top: 32px;
+    padding-left: 24px;
+    border-left: 2px solid var(--agua);
+  }
+  .origen__cita p {
+    font-size: var(--fs-3);
+    line-height: 1.25;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+  }
+  .origen__cita footer {
+    margin-top: 12px;
+  }
+  .equipo__titulo {
+    margin-bottom: clamp(40px, 5vw, 80px);
+  }
+  .equipo {
+    display: grid;
+    gap: clamp(56px, 6vw, 96px);
+  }
+  .perfil {
+    display: grid;
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+    gap: clamp(28px, 5vw, 88px);
+    align-items: start;
+    scroll-margin-top: 100px;
+    padding-top: clamp(40px, 5vw, 72px);
+    border-top: 1px solid var(--linea);
+  }
+  .perfil:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+  .perfil__foto {
+    position: sticky;
+    top: 110px;
+    aspect-ratio: 4 / 5;
+    border-radius: var(--radio);
+    overflow: hidden;
+    background: var(--niebla);
+  }
+  .perfil__foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .perfil__rol {
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--agua-osc);
+    margin-bottom: 14px;
+  }
+  .perfil__apodo {
+    font-style: italic;
+    color: var(--agua-osc);
+  }
+  .perfil__historia {
+    margin-top: 24px;
+  }
+  .perfil__cita {
+    margin-top: 28px;
+    padding: 24px 28px;
+    border-radius: var(--radio);
+    background: var(--niebla);
+  }
+  .perfil__cita p {
+    font-size: var(--fs-4);
+    line-height: 1.35;
+    font-weight: 500;
+  }
+  .perfil__formacion {
+    margin-top: 24px;
+    display: grid;
+    gap: 6px;
+    color: var(--texto-2);
+  }
+  .perfil__formacion li {
+    position: relative;
+    padding-left: 22px;
+  }
+  .perfil__formacion li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.65em;
+    width: 10px;
+    height: 1.5px;
+    background: var(--agua-osc);
+  }
+  .perfil__trata {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    margin-top: 28px;
+  }
+  .clinica {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: clamp(40px, 6vw, 96px);
+    align-items: center;
+  }
+  .clinica__foto {
+    aspect-ratio: 3 / 2;
+  }
+  .clinica__texto {
+    display: grid;
+    gap: 24px;
+    justify-items: start;
+  }
+  @media (max-width: 900px) {
+    .origen,
+    .clinica {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .origen__dibujo {
+      max-width: 300px;
+      justify-self: start;
+    }
+  }
+  @media (max-width: 760px) {
+    .perfil {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .perfil__foto {
+      position: static;
+      max-width: 320px;
+    }
+  }
+</style>

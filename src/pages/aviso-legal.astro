@@ -1,0 +1,27 @@
+---
+// Datos identificativos tal y como figuran hoy en el aviso legal de gurefisioa.com.
+import Legal from '../components/Legal.astro';
+import { SITE } from '../data/site';
+---
+<Legal title="Aviso legal | Gure Fisioa" description="Aviso legal de gurefisioa.com: datos del titular, condiciones de uso, propiedad intelectual y responsabilidad." path="/aviso-legal/" h1="Aviso legal" actualizado="30 de septiembre de 2026">
+  <h2>Datos identificativos</h2>
+  <p>En cumplimiento de la Ley 34/2002, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE), estos son los datos del titular de este sitio web:</p>
+  <dl>
+    <dt>Titular</dt><dd>{SITE.titular}</dd>
+    <dt>Nombre comercial</dt><dd>{SITE.nombre}</dd>
+    <dt>NIF</dt><dd>{SITE.nif}</dd>
+    <dt>Domicilio</dt><dd>{SITE.calle}, {SITE.cp} {SITE.localidad} ({SITE.provincia})</dd>
+    <dt>Teléfono</dt><dd>{SITE.telefono}</dd>
+    <dt>Correo</dt><dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd>
+  </dl>
+  <h2>Objeto</h2>
+  <p>Esta web informa sobre los servicios de fisioterapia, osteopatía, nutrición, psicología, presoterapia y entrenamiento personal de Gure Fisioa, y sobre cómo pedir cita. La información sobre dolencias y tratamientos es general y no sustituye a una valoración profesional.</p>
+  <h2>Condiciones de uso</h2>
+  <p>Quien navega por esta web se compromete a hacer un uso adecuado y lícito de ella y de sus contenidos. Gure Fisioa puede modificar la información de la web cuando lo considere oportuno, sin necesidad de aviso previo.</p>
+  <h2>Propiedad intelectual e industrial</h2>
+  <p>Los textos, fotografías, vídeos, logotipos y diseño de esta web pertenecen a Gure Fisioa o cuenta con autorización para usarlos. No se pueden reproducir, distribuir ni transformar sin permiso por escrito. Las reseñas citadas pertenecen a sus autores y se reproducen de la ficha pública de Gure Fisioa en Google.</p>
+  <h2>Responsabilidad</h2>
+  <p>Gure Fisioa no se hace responsable del mal uso de los contenidos ni de los daños que pudieran derivarse de interrupciones técnicas ajenas a su control. Los enlaces a webs de terceros (Google, Instagram, Facebook, WhatsApp) se ofrecen por comodidad; Gure Fisioa no controla su contenido.</p>
+  <h2>Legislación aplicable</h2>
+  <p>Estas condiciones se rigen por la legislación española. Para cualquier controversia, las partes se someten a los juzgados y tribunales que correspondan conforme a la ley.</p>
+</Legal>

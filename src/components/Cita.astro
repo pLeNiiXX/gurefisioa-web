@@ -1,0 +1,45 @@
+---
+// Una reseña de Google, literal, con su autor. Máximo tres líneas a este tamaño.
+import type { Resena } from '../data/resenas';
+import { SITE } from '../data/site';
+interface Props {
+  r: Resena;
+  grande?: boolean;
+}
+const { r, grande: pedirGrande = false } = Astro.props;
+// a tamaño grande solo caben frases cortas (máximo tres líneas)
+const grande = pedirGrande && r.texto.length <= 95;
+---
+<figure class:list={['cita', { 'cita--grande': grande }]} data-revela>
+  <blockquote>
+    <p>«{r.texto}»</p>
+  </blockquote>
+  <figcaption class="t-s">
+    <span class="cita__autor">{r.autor}</span>
+    <span class="t-2o"> en <a href={SITE.resenas} target="_blank" rel="noopener">Google</a></span>
+  </figcaption>
+</figure>
+
+<style>
+  .cita blockquote p {
+    font-size: var(--fs-3);
+    line-height: 1.22;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+    max-width: 32ch;
+  }
+  .cita--grande blockquote p {
+    font-size: var(--fs-2);
+    font-weight: 330;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    max-width: 22ch;
+  }
+  .cita figcaption {
+    margin-top: 20px;
+  }
+  .cita__autor {
+    font-weight: 700;
+  }
+</style>

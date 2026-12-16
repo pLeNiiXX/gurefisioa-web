@@ -1,0 +1,410 @@
+---
+// Pedir cita (antes /contacto/, que redirige aquí). Sin servidor: el formulario redacta un WhatsApp y lo abre.
+// No se guarda ni se envía nada desde la web. El mapa de Google solo se carga si se pulsa.
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icono from '../components/Icono.astro';
+import laura from '../assets/fotos/laura-recepcion.jpg';
+import { SITE, waLink } from '../data/site';
+import { SERVICIOS } from '../data/servicios';
+
+const path = '/cita/';
+const crumbs = [{ name: 'Pide cita', path }];
+const mapaEmbed = `https://www.google.com/maps?q=${encodeURIComponent('Gure Fisioa, Uribarri Kalea 6, 48970 Basauri')}&output=embed`;
+---
+<Base
+  title="Pide cita en Gure Fisioa, Basauri: horario y cómo llegar"
+  description="Pide cita en Gure Fisioa por teléfono o WhatsApp (607 35 17 24). De lunes a viernes, de 9:00 a 21:00, en Uribarri Kalea 6, Basauri (Arizgoiti)."
+  path={path}
+  crumbs={crumbs}
+  pageType="ContactPage"
+  sinCierre
+>
+  <PageHero
+    crumbs={crumbs}
+    h1="Pide cita en Gure Fisioa"
+    titular="Cuéntanos qué te *pasa*"
+    entradilla="Llama o escribe por WhatsApp y Laura te busca un hueco. Si es urgente, dilo: hace lo posible por darte cita ese mismo día."
+    foto={laura}
+    fotoAlt="Laura Llanes, en la recepción de Gure Fisioa, sonríe con el móvil en la mano"
+    fotoPos="30% 40%"
+    sinAcciones
+  />
+
+  <section class="seccion banda--blanco" aria-labelledby="canales-t">
+    <div class="contenedor canales">
+      <h2 id="canales-t" class="sr-only">Cómo pedir cita</h2>
+      <a class="canal canal--tinta" href={SITE.telefonoHref} data-revela>
+        <span class="canal__icono" aria-hidden="true"><Icono nombre="phone" /></span>
+        <span class="t-xs canal__tipo">Llamar</span>
+        <span class="canal__dato num">{SITE.telefono}</span>
+        <span class="t-s">Lunes a viernes, de 9:00 a 21:00.</span>
+      </a>
+      <a class="canal canal--agua" href={waLink()} target="_blank" rel="noopener" data-revela style="--i:1">
+        <span class="canal__icono" aria-hidden="true"><Icono nombre="whatsapp-logo" /></span>
+        <span class="t-xs canal__tipo">WhatsApp</span>
+        <span class="canal__dato num">{SITE.telefono}</span>
+        <span class="t-s">Escríbenos y te contestamos en horario de la clínica.</span>
+      </a>
+      <a class="canal" href={`mailto:${SITE.email}`} data-revela style="--i:2">
+        <span class="canal__icono" aria-hidden="true"><Icono nombre="envelope" /></span>
+        <span class="t-xs canal__tipo">Correo</span>
+        <span class="canal__dato canal__dato--s">{SITE.email}</span>
+        <span class="t-s t-2o">Para lo que no corre prisa.</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="seccion banda--niebla" aria-labelledby="form-t">
+    <div class="contenedor formulario">
+      <div class="formulario__texto">
+        <h2 id="form-t" class="t-2" data-palabras>O déjanoslo <em>escrito</em>.</h2>
+        <p class="t-lead t-2o" data-revela>Rellena lo que quieras y te abrimos WhatsApp con el mensaje ya redactado. Desde la web no se guarda ni se envía nada: el mensaje solo sale cuando tú lo mandas desde WhatsApp.</p>
+        <p class="form__sinjs"><a class="boton boton--tinta" href={waLink()} target="_blank" rel="noopener"><Icono nombre="whatsapp-logo" /> Escribir por WhatsApp</a></p>
+      </div>
+      <form class="form" data-form-cita data-wa={SITE.whatsapp} data-revela style="--i:1" hidden>
+        <div class="campo">
+          <label for="f-nombre">Tu nombre</label>
+          <input id="f-nombre" name="nombre" type="text" autocomplete="given-name" />
+        </div>
+        <div class="campo">
+          <label for="f-motivo">¿Qué te pasa?</label>
+          <select id="f-motivo" name="motivo">
+            <option value="">Todavía no lo sé</option>
+            <option>Dolor de espalda</option>
+            <option>Dolor de cuello o de cabeza</option>
+            <option>Una lesión deportiva</option>
+            {SERVICIOS.map((s) => <option>{s.nombre}</option>)}
+          </select>
+        </div>
+        <div class="campo campo--ancho">
+          <label for="f-detalle">Cuéntanos un poco más <span class="t-2o">(opcional)</span></label>
+          <textarea id="f-detalle" name="detalle" rows="4" aria-describedby="f-detalle-ayuda"></textarea>
+          <p id="f-detalle-ayuda" class="t-xs t-2o">Desde cuándo, qué lo empeora… Lo justo para que sepamos con quién darte cita.</p>
+        </div>
+        <fieldset class="campo campo--ancho">
+          <legend>¿Cuándo te viene mejor?</legend>
+          <div class="opciones">
+            <label><input type="radio" name="franja" value="por la mañana" /> Mañana</label>
+            <label><input type="radio" name="franja" value="por la tarde" /> Tarde</label>
+            <label><input type="radio" name="franja" value="cuando haya hueco" checked /> Me da igual</label>
+          </div>
+        </fieldset>
+        <div class="campo campo--ancho opciones">
+          <label><input type="checkbox" name="urgente" value="sí" /> Es urgente</label>
+        </div>
+        <div class="campo--ancho form__pie">
+          <button class="boton boton--tinta" type="submit" data-magnetico><Icono nombre="whatsapp-logo" /> Abrir WhatsApp</button>
+          <p class="t-xs t-2o">El mensaje lo recibe WhatsApp (Meta) cuando lo envías. No pongas más datos de salud de los necesarios para pedir la cita. Más en nuestra <a href="/politica-de-privacidad/">política de privacidad</a>.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="seccion banda--blanco" aria-labelledby="llegar-t">
+    <div class="contenedor llegar">
+      <div class="llegar__texto">
+        <h2 id="llegar-t" class="t-2" data-palabras>Cómo <em>llegar</em>.</h2>
+        <address class="t-lead" data-revela>
+          {SITE.nombre}<br />{SITE.calle}<br />{SITE.cp} {SITE.localidad} ({SITE.provincia})
+        </address>
+        <p class="t-2o" data-revela>En {SITE.barrio}, {SITE.referencia}, a un paso de Etxebarri, Galdakao, Arrigorriaga y Bilbao. Si no puedes venir, <a href="/fisioterapia-a-domicilio/">vamos a tu casa</a>.</p>
+        <dl class="llegar__horario" data-revela>
+          {
+            SITE.horario.map((h) => (
+              <div>
+                <dt>{h.dias}</dt>
+                <dd class="num">{h.horas}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <p class="t-2o" data-revela lang="eu">Euskaraz ere bai: Euskaraz barra-barra programan gaude.</p>
+        <a class="enlace-flecha" href={SITE.mapa} target="_blank" rel="noopener">Abrir en Google Maps <Icono nombre="arrow-up-right" /></a>
+      </div>
+      <div class="mapa" data-mapa data-src={mapaEmbed}>
+        <div class="mapa__aviso">
+          <Icono nombre="map-pin" />
+          <p class="t-s">El mapa lo sirve Google y puede instalar cookies. Solo se carga si lo pides.</p>
+          <button class="boton boton--linea boton--pequeno" type="button" data-mapa-cargar>Cargar el mapa</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Formulario → mensaje de WhatsApp. Sin JS el formulario no se muestra: queda el botón directo a WhatsApp.
+  const form = document.querySelector<HTMLFormElement>('[data-form-cita]');
+  if (form) {
+    form.hidden = false;
+    document.querySelector<HTMLElement>('.form__sinjs')?.remove();
+  }
+  // «ATM y bruxismo» se queda en mayúsculas; «Dolor de espalda» pasa a «dolor de espalda»
+  const minuscula = (t: string) => (/^[A-ZÁÉÍÓÚ][a-záéíóúñ]/.test(t) ? t[0].toLowerCase() + t.slice(1) : t);
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const d = new FormData(form);
+    const nombre = String(d.get('nombre') || '').trim();
+    const motivo = String(d.get('motivo') || '').trim();
+    const detalle = String(d.get('detalle') || '').trim();
+    const franja = String(d.get('franja') || 'cuando haya hueco');
+    const urgente = d.get('urgente') === 'sí';
+    const lineas = [
+      `Hola, ${nombre ? `soy ${nombre} y ` : ''}quería pedir cita en Gure Fisioa${motivo ? ` por ${minuscula(motivo)}` : ''}.`,
+      detalle && detalle,
+      `Me viene mejor ${franja}.`,
+      urgente && 'Es urgente.',
+    ].filter(Boolean);
+    window.open(`https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(lineas.join('\n'))}`, '_blank', 'noopener');
+  });
+  // Mapa: se carga solo al pulsar (privacidad: Google instala cookies)
+  const mapa = document.querySelector<HTMLElement>('[data-mapa]');
+  mapa?.querySelector('[data-mapa-cargar]')?.addEventListener('click', () => {
+    const f = document.createElement('iframe');
+    f.src = mapa.dataset.src!;
+    f.title = 'Mapa de la ubicación de Gure Fisioa en Basauri';
+    f.loading = 'lazy';
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    f.tabIndex = 0;
+    mapa.replaceChildren(f);
+    f.focus();
+  });
+</script>
+
+<style>
+  .canales {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .canal {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: clamp(28px, 3vw, 40px);
+    border-radius: var(--radio);
+    background: var(--niebla);
+    text-decoration: none;
+    transition: transform 0.5s var(--ease);
+  }
+  .canal:hover {
+    transform: translateY(-4px);
+  }
+  .canal--tinta {
+    background: var(--tinta);
+    color: var(--sobre-oscuro);
+  }
+  .canal--agua {
+    background: var(--agua);
+    color: var(--tinta);
+  }
+  .canal__icono {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: rgb(238 244 242 / 0.12);
+    margin-bottom: 18px;
+  }
+  .canal--agua .canal__icono,
+  .canal:not(.canal--tinta):not(.canal--agua) .canal__icono {
+    background: rgb(11 22 20 / 0.08);
+  }
+  .canal__tipo {
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .canal__dato {
+    font-size: clamp(1.8rem, 1.2rem + 2vw, 2.7rem);
+    font-weight: 330;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+  .canal__dato--s {
+    font-size: clamp(1.25rem, 1rem + 1vw, 1.6rem);
+    word-break: break-all;
+  }
+  .formulario {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(40px, 6vw, 112px);
+    align-items: start;
+  }
+  .formulario__texto {
+    display: grid;
+    gap: 20px;
+  }
+  .formulario__texto h2 {
+    max-width: 11ch;
+  }
+  .form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding: clamp(24px, 3vw, 40px);
+    border-radius: var(--radio);
+    background: var(--papel);
+  }
+  .campo {
+    display: grid;
+    gap: 8px;
+    align-content: start;
+    border: 0;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+  }
+  .campo--ancho {
+    grid-column: 1 / -1;
+  }
+  label,
+  legend {
+    font-weight: 650;
+    font-size: var(--fs-s);
+  }
+  legend {
+    padding: 0;
+    margin-bottom: 10px;
+  }
+  input[type='text'],
+  select,
+  textarea {
+    width: 100%;
+    font: inherit;
+    color: var(--texto);
+    background: var(--blanco);
+    border: 1px solid #9fb0ab;
+    border-radius: 14px;
+    padding: 14px 16px;
+    min-height: 52px;
+    transition:
+      border-color 0.25s var(--ease),
+      box-shadow 0.25s var(--ease);
+  }
+  textarea {
+    resize: vertical;
+  }
+  input[type='text']:focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+    border-color: var(--agua-osc);
+    box-shadow: 0 0 0 3px rgb(43 179 160 / 0.28);
+  }
+  .opciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .opciones label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 46px;
+    padding: 0 18px 0 14px;
+    border-radius: var(--pildora);
+    background: var(--niebla);
+    font-weight: 550;
+    cursor: pointer;
+  }
+  .opciones input {
+    accent-color: var(--agua-osc);
+    width: 18px;
+    height: 18px;
+  }
+  .opciones label:has(input:checked) {
+    background: var(--tinta);
+    color: var(--sobre-oscuro);
+  }
+  .opciones label:has(input:focus-visible) {
+    outline: 2px solid var(--agua-osc);
+    outline-offset: 2px;
+  }
+  .form[hidden] {
+    display: none;
+  }
+  .form__sinjs {
+    margin-top: 8px;
+  }
+  .form__pie {
+    display: grid;
+    gap: 12px;
+    justify-items: start;
+    margin-top: 8px;
+  }
+  .llegar {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(40px, 6vw, 112px);
+    align-items: stretch;
+  }
+  .llegar__texto {
+    display: grid;
+    gap: 22px;
+    align-content: start;
+    justify-items: start;
+  }
+  address {
+    font-style: normal;
+  }
+  .llegar__horario div {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    min-width: 280px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--linea);
+  }
+  .llegar__horario dt {
+    color: var(--texto-2);
+  }
+  .mapa {
+    min-height: 420px;
+    border-radius: var(--radio);
+    overflow: hidden;
+    background: var(--niebla);
+    display: grid;
+  }
+  .mapa :global(iframe) {
+    width: 100%;
+    height: 100%;
+    min-height: 420px;
+    border: 0;
+  }
+  .mapa__aviso {
+    place-self: center;
+    display: grid;
+    justify-items: center;
+    gap: 14px;
+    max-width: 34ch;
+    text-align: center;
+    padding: 24px;
+  }
+  .mapa__aviso :global(.icono) {
+    width: 36px;
+    height: 36px;
+    color: var(--agua-osc);
+  }
+  @media (max-width: 900px) {
+    .canales,
+    .formulario,
+    .llegar {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .mapa {
+      min-height: 320px;
+    }
+  }
+  @media (max-width: 560px) {
+    .form {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .llegar__horario div {
+      min-width: 0;
+    }
+  }
+</style>

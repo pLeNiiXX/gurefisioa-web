@@ -1,0 +1,295 @@
+---
+// Una página por servicio (datos en src/data/servicios.ts). Cada una: qué es, para qué, cómo es la sesión,
+// cuándo no conviene, quién lo trata, una reseña real, preguntas y relacionados.
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Quien from '../components/Quien.astro';
+import Cita from '../components/Cita.astro';
+import Preguntas from '../components/Preguntas.astro';
+import Relacionados from '../components/Relacionados.astro';
+import Icono from '../components/Icono.astro';
+import { SERVICIOS, servicio as buscar, type Servicio } from '../data/servicios';
+import { dolencia } from '../data/dolencias';
+import { porTema } from '../data/resenas';
+import { faqNode, terapiaNode, abs } from '../lib/seo';
+
+export function getStaticPaths() {
+  return SERVICIOS.map((s) => ({ params: { servicio: s.slug }, props: { s } }));
+}
+
+const { s } = Astro.props as { s: Servicio };
+const path = `/${s.slug}/`;
+const crumbs = s.grupo === 'fisioterapia' ? [{ name: 'Tratamientos', path: '/fisioterapia/' }, { name: s.nombre, path }] : [{ name: s.nombre, path }];
+const resena = s.resenas ? porTema(...s.resenas)[0] : undefined;
+const tipo = s.terapiaTipo ?? (s.grupo === 'fisioterapia' ? 'PhysicalTherapy' : 'MedicalTherapy');
+// primero las dolencias que se tratan con esto, después los servicios que suelen ir con él
+const rel = [
+  ...(s.dolencias ?? []).map((slug) => {
+    const d = dolencia(slug);
+    return { href: `/que-tratamos/${d.slug}/`, titulo: d.nombre, texto: d.entradilla.split('. ')[0] + '.' };
+  }),
+  ...s.relacionados.map((slug) => {
+    const r = buscar(slug);
+    return { href: `/${r.slug}/`, titulo: r.nombre, texto: r.entradilla.split('. ')[0] + '.' };
+  }),
+].slice(0, 4);
+const schema = [terapiaNode(path, s.terapia, tipo), faqNode(path, s.faqs)];
+---
+<Base
+  title={s.title}
+  description={s.description}
+  path={path}
+  crumbs={crumbs}
+  pageType={tipo === 'Service' ? 'WebPage' : 'MedicalWebPage'}
+  pageExtra={{ mainEntity: { '@id': abs(path) + '#terapia' }, dateModified: '2026-09-30' }}
+  schema={schema}
+>
+  <PageHero crumbs={crumbs} h1={s.h1} titular={s.titular} entradilla={s.entradilla} foto={s.foto} fotoAlt={s.fotoAlt} fotoPos={s.fotoPos} wa={`Hola, quería preguntar por ${s.nombre.toLowerCase()} en Gure Fisioa.`} />
+
+  <section class="que seccion banda--blanco" aria-labelledby="que-t">
+    <div class="contenedor que__dentro">
+      <div class="que__texto">
+        <h2 id="que-t" class="t-2" data-palabras>{s.queEs.titulo}</h2>
+        <div class="texto t-lead que__parrafos" data-revela>
+          {s.queEs.parrafos.map((p) => <p>{p}</p>)}
+        </div>
+      </div>
+      <div class="que__lado" data-revela style="--i:1">
+        <Quien ids={s.quien} nota={s.quienNota} />
+      </div>
+    </div>
+  </section>
+
+  <section class="para seccion banda--niebla" aria-labelledby="para-t">
+    <div class="contenedor">
+      <h2 id="para-t" class="t-2 para__titulo" data-palabras>{s.paraQue.titulo}</h2>
+      <div class="para__grupos">
+        {
+          s.paraQue.grupos.map((g, i) => (
+            <div class="para__grupo" data-revela style={`--i:${i}`}>
+              <h3 class="t-4">{g.titulo}</h3>
+              <ul>
+                {g.items.map((it) => (
+                  <li>{it}</li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="sesion seccion banda--tinta" aria-labelledby="sesion-t">
+    <div class="contenedor">
+      <h2 id="sesion-t" class="t-2 sesion__titulo" data-palabras>{s.sesion.titulo}</h2>
+      <ol class="sesion__pasos">
+        {
+          s.sesion.pasos.map((p, i) => (
+            <li data-revela style={`--i:${i}`}>
+              <span class="sesion__marca" aria-hidden="true" />
+              <h3 class="t-3">{p.t}</h3>
+              <p class="t-2o">{p.d}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  {
+    (resena || s.cuidado) && (
+      <section class="extra seccion banda--blanco">
+        <div class="contenedor extra__dentro">
+          {resena && <Cita r={resena} grande />}
+          {s.cuidado && (
+            <aside class="cuidado" aria-labelledby="cuidado-t" data-revela style="--i:1">
+              <p class="cuidado__icono" aria-hidden="true">
+                <Icono nombre="hand-heart" />
+              </p>
+              <h2 id="cuidado-t" class="t-4">
+                {s.cuidado.titulo}
+              </h2>
+              <p class="t-2o">{s.cuidado.texto}</p>
+              {s.cuidado.items && (
+                <ul>
+                  {s.cuidado.items.map((it) => (
+                    <li>{it}</li>
+                  ))}
+                </ul>
+              )}
+            </aside>
+          )}
+        </div>
+      </section>
+    )
+  }
+
+  <Preguntas faqs={s.faqs} />
+  <Relacionados items={rel} />
+</Base>
+
+<style>
+  .que__dentro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.7fr);
+    gap: clamp(40px, 6vw, 112px);
+    align-items: start;
+  }
+  .que__parrafos {
+    margin-top: clamp(28px, 3vw, 44px);
+    max-width: 58ch;
+  }
+  .que__lado {
+    position: sticky;
+    top: 120px;
+  }
+  .para__titulo {
+    max-width: 18ch;
+    margin-bottom: clamp(36px, 4vw, 64px);
+  }
+  .para__grupos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .para__grupo {
+    padding: 28px;
+    border-radius: var(--radio);
+    background: var(--papel);
+  }
+  .para__grupo:nth-child(2) {
+    background: var(--tinta);
+    color: var(--sobre-oscuro);
+  }
+  .para__grupo h3 {
+    margin-bottom: 18px;
+  }
+  .para__grupo ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .para__grupo li {
+    padding: 8px 14px;
+    border-radius: var(--pildora);
+    background: var(--niebla);
+    font-size: var(--fs-s);
+    font-weight: 550;
+    line-height: 1.3;
+  }
+  .para__grupo:nth-child(2) li {
+    background: rgb(238 244 242 / 0.08);
+  }
+  .sesion__titulo {
+    max-width: 14ch;
+  }
+  .sesion__pasos {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 32px;
+    margin-top: clamp(40px, 5vw, 80px);
+  }
+  .sesion__pasos li {
+    position: relative;
+    padding-top: 28px;
+  }
+  .sesion__marca {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: -32px;
+    height: 1px;
+    background: var(--linea);
+  }
+  .sesion__marca::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: -5px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--agua);
+  }
+  .sesion__pasos li:last-child .sesion__marca {
+    right: 0;
+  }
+  .sesion__pasos h3 {
+    margin-bottom: 12px;
+  }
+  .extra__dentro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    gap: clamp(40px, 6vw, 96px);
+    align-items: center;
+  }
+  .extra__dentro > :only-child {
+    grid-column: 1 / -1;
+  }
+  .cuidado {
+    padding: 32px;
+    border-radius: var(--radio);
+    background: var(--niebla);
+  }
+  .cuidado__icono {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--agua);
+    color: var(--tinta);
+    margin-bottom: 20px;
+  }
+  .cuidado h2 {
+    margin-bottom: 12px;
+  }
+  .cuidado ul {
+    margin-top: 16px;
+    display: grid;
+    gap: 8px;
+  }
+  .cuidado li {
+    position: relative;
+    padding-left: 22px;
+  }
+  .cuidado li::before {
+    content: '';
+    position: absolute;
+    left: 2px;
+    top: 0.62em;
+    width: 8px;
+    height: 1.5px;
+    background: var(--agua-osc);
+  }
+  @media (max-width: 1000px) {
+    .sesion__pasos {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: 48px;
+    }
+    .sesion__pasos li:nth-child(2n) .sesion__marca {
+      right: 0;
+    }
+  }
+  @media (max-width: 900px) {
+    .que__dentro,
+    .extra__dentro {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .que__lado {
+      position: static;
+    }
+    .para__grupos {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 560px) {
+    .sesion__pasos {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .sesion__marca {
+      right: 0;
+    }
+  }
+</style>

@@ -1,0 +1,81 @@
+---
+// «Quién te trata»: lo que Google pide a una web de salud (E-E-A-T) y lo que más valoran sus pacientes: nombres.
+import { Image } from 'astro:assets';
+import { persona } from '../data/equipo';
+interface Props {
+  ids: string[];
+  nota?: string;
+  titulo?: string;
+}
+const { ids, nota, titulo = 'Quién te trata' } = Astro.props;
+const gente = ids.map(persona);
+---
+<aside class="quien" aria-label={titulo}>
+  <p class="quien__titulo t-4">{titulo}</p>
+  {
+    gente.length > 0 && (
+      <ul class="quien__lista">
+        {gente.map((p) => (
+          <li>
+            <a href={`/equipo/#${p.id}`} class="quien__persona">
+              <Image src={p.foto} alt="" widths={[96, 160]} sizes="56px" class="quien__foto" />
+              <span>
+                <span class="quien__nombre">
+                  {p.nombre} {p.apellidos.split(' ')[0]}
+                </span>
+                <span class="quien__rol t-xs">{p.rol}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+  {nota && <p class="t-s t-2o quien__nota">{nota}</p>}
+</aside>
+
+<style>
+  .quien {
+    padding: 28px;
+    border-radius: var(--radio);
+    background: var(--niebla);
+  }
+  .banda--niebla .quien {
+    background: var(--papel);
+  }
+  .quien__titulo {
+    margin-bottom: 18px;
+  }
+  .quien__lista {
+    display: grid;
+    gap: 14px;
+  }
+  .quien__persona {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+  }
+  .quien__persona:hover .quien__nombre {
+    text-decoration: underline;
+  }
+  .quien__foto {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: 50% 18%;
+    flex: none;
+  }
+  .quien__nombre {
+    display: block;
+    font-weight: 650;
+  }
+  .quien__rol {
+    display: block;
+    color: var(--texto-2);
+  }
+  .quien__nota {
+    margin-top: 16px;
+  }
+</style>

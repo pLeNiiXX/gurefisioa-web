@@ -1,0 +1,84 @@
+---
+// Plantilla sobria para las páginas legales: sin animaciones de entrada, lectura cómoda.
+import Base from '../layouts/Base.astro';
+import Migas from './Migas.astro';
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  h1: string;
+  actualizado: string;
+}
+const { title, description, path, h1, actualizado } = Astro.props;
+const crumbs = [{ name: h1, path }];
+---
+<Base title={title} description={description} path={path} crumbs={crumbs} sinCierre>
+  <section class="legal-cab banda--tinta">
+    <div class="contenedor estrecho">
+      <Migas crumbs={crumbs} />
+      <h1 class="t-1 legal-cab__h1">{h1}</h1>
+      <p class="t-s t-2o">Última actualización: {actualizado}</p>
+    </div>
+  </section>
+  <section class="seccion banda--blanco">
+    <div class="contenedor estrecho legal-texto">
+      <slot />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .legal-cab {
+    padding-top: clamp(130px, 13vw, 170px);
+    padding-bottom: clamp(48px, 5vw, 72px);
+  }
+  .legal-cab__h1 {
+    margin: 32px 0 16px;
+  }
+  .legal-texto {
+    max-width: calc(760px + var(--gutter) * 2);
+  }
+  .legal-texto :global(h2) {
+    font-size: var(--fs-4);
+    font-weight: 650;
+    margin: 44px 0 12px;
+  }
+  .legal-texto :global(h2:first-child) {
+    margin-top: 0;
+  }
+  .legal-texto :global(p),
+  .legal-texto :global(li) {
+    color: var(--texto-2);
+    max-width: 68ch;
+  }
+  .legal-texto :global(p + p) {
+    margin-top: 12px;
+  }
+  .legal-texto :global(ul) {
+    display: grid;
+    gap: 8px;
+    margin-top: 12px;
+    padding-left: 20px;
+    list-style: disc;
+  }
+  .legal-texto :global(dl) {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 8px 24px;
+  }
+  .legal-texto :global(dt) {
+    font-weight: 650;
+  }
+  .legal-texto :global(dd) {
+    color: var(--texto-2);
+  }
+  @media (max-width: 560px) {
+    .legal-texto :global(dl) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2px;
+    }
+    .legal-texto :global(dd) {
+      margin-bottom: 10px;
+    }
+  }
+</style>

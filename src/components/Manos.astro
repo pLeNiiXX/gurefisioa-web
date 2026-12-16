@@ -1,0 +1,47 @@
+---
+// El dibujo de su logo: dos manos que forman un corazón alrededor de unos pies de bebé.
+// Lo que se ve es siempre la silueta exacta del dibujo original. Con «trazar», una máscara hecha con las líneas centrales
+// (un trazo grueso por el centro de cada línea) la va descubriendo al ritmo del scroll, como una mano que dibuja.
+import datos from '../data/manos.json';
+interface Props {
+  class?: string;
+  trazar?: boolean;
+  /** Texto alternativo; vacío = decorativo */
+  alt?: string;
+  id?: string;
+}
+const { class: clase, trazar = false, alt = '', id = 'manos' } = Astro.props;
+const m = datos.manos;
+const mascara = `${id}-mascara`;
+---
+<svg
+  class:list={['manos', clase]}
+  viewBox={`0 0 ${m.w} ${m.h}`}
+  role={alt ? 'img' : undefined}
+  aria-label={alt || undefined}
+  aria-hidden={alt ? undefined : 'true'}
+  data-manos={trazar ? '' : undefined}
+>
+  {
+    trazar && (
+      <defs>
+        <mask id={mascara} maskUnits="userSpaceOnUse" x="0" y="0" width={m.w} height={m.h}>
+          <g fill="none" stroke="#fff" stroke-width={m.grosor * 2.2} stroke-linecap="round" stroke-linejoin="round">
+            {m.trazos.map((t) => (
+              <path d={t.d} pathLength="1" data-largo={t.largo} />
+            ))}
+          </g>
+        </mask>
+      </defs>
+    )
+  }
+  <use href="/marca.svg#manos" fill="currentColor" mask={trazar ? `url(#${mascara})` : undefined} />
+</svg>
+
+<style>
+  .manos {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+</style>

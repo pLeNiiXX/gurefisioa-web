@@ -1,0 +1,123 @@
+---
+// Cabecera de las páginas interiores: banda de tinta, el H1 con la keyword arriba y el titular grande debajo
+// (los dos dentro del mismo <h1>), foto real a la derecha o, si no hay foto propia, el dibujo de las manos.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Migas from './Migas.astro';
+import Manos from './Manos.astro';
+import Icono from './Icono.astro';
+import type { Crumb } from '../lib/seo';
+import { waLink } from '../data/site';
+
+interface Props {
+  crumbs: Crumb[];
+  h1: string;
+  titular: string;
+  entradilla: string;
+  foto?: ImageMetadata;
+  fotoAlt?: string;
+  fotoPos?: string;
+  /** Mensaje de WhatsApp ya redactado para esta página */
+  wa?: string;
+  sinAcciones?: boolean;
+}
+const { crumbs, h1, titular, entradilla, foto, fotoAlt = '', fotoPos = '50% 50%', wa, sinAcciones = false } = Astro.props;
+const titularHtml = titular.replace(/\*(.+?)\*/g, '<em>$1</em>');
+---
+<section class="cab banda--tinta" data-cab>
+  <div class="cab__dentro contenedor">
+    <div class="cab__texto">
+      <Migas crumbs={crumbs} />
+      <h1 class="cab__h1">
+        <span class="antetitulo cab__kicker">{h1}</span>
+        <span class="t-1 cab__titular" data-palabras set:html={titularHtml} />
+      </h1>
+      <p class="t-lead t-2o cab__entradilla" data-revela>{entradilla}</p>
+      {
+        !sinAcciones && (
+          <div class="cab__acciones" data-revela style="--i:1">
+            <a class="boton boton--agua" href="/cita/" data-magnetico>
+              Pide cita <Icono nombre="arrow-right" />
+            </a>
+            <a class="enlace-flecha" href={waLink(wa)} target="_blank" rel="noopener">
+              Escribir por WhatsApp <Icono nombre="arrow-up-right" />
+            </a>
+          </div>
+        )
+      }
+    </div>
+    <div class:list={['cab__visual', { 'cab__visual--manos': !foto }]} data-revela style="--i:2">
+      {
+        foto ? (
+          <div class="foto cab__foto">
+            <Image src={foto} alt={fotoAlt} widths={[480, 720, 960, 1280]} sizes="(max-width: 900px) 92vw, 42vw" loading="eager" fetchpriority="high" style={`object-position:${fotoPos}`} data-paralaje="8" />
+          </div>
+        ) : (
+          <Manos trazar id="manos-cab" />
+        )
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .cab {
+    padding-top: clamp(120px, 12vw, 168px);
+    padding-bottom: clamp(56px, 7vw, 104px);
+    overflow: hidden;
+  }
+  .cab__dentro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: clamp(32px, 5vw, 88px);
+    align-items: end;
+  }
+  .cab__h1 {
+    margin-top: clamp(28px, 4vw, 48px);
+    font-weight: inherit;
+  }
+  .cab__kicker {
+    display: flex;
+    margin-bottom: 20px;
+  }
+  .cab__titular {
+    display: block;
+    max-width: 14ch;
+  }
+  .cab__entradilla {
+    margin-top: 28px;
+  }
+  .cab__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 28px;
+    margin-top: 36px;
+  }
+  .cab__foto {
+    aspect-ratio: 4 / 5;
+    max-height: 72vh;
+    margin-left: auto;
+  }
+  .cab__visual--manos {
+    color: var(--agua-claro);
+    max-width: 440px;
+    margin-left: auto;
+    width: 100%;
+    padding-bottom: 12px;
+  }
+  @media (max-width: 900px) {
+    .cab__dentro {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .cab__foto {
+      aspect-ratio: 4 / 3;
+      max-height: none;
+      width: 100%;
+    }
+    .cab__visual--manos {
+      max-width: 240px;
+      margin: 8px 0 0;
+    }
+  }
+</style>

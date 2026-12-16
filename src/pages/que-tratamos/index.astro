@@ -1,0 +1,235 @@
+---
+// Índice por zonas del cuerpo. Para quien no sabe cómo se llama lo que tiene: busca por dónde le duele.
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icono from '../../components/Icono.astro';
+import { DOLENCIAS } from '../../data/dolencias';
+import { SITE } from '../../data/site';
+
+const path = '/que-tratamos/';
+const crumbs = [{ name: 'Qué tratamos', path }];
+const zonas = [
+  { id: 'espalda', zona: 'Espalda', items: ['Lumbalgia', 'Hernia y protrusión discal', 'Ciática', 'Dorsalgia', 'Bloqueos vertebrales y sacroilíacos'], enlaces: [['/que-tratamos/dolor-de-espalda/', 'Dolor de espalda'], ['/osteopatia/', 'Osteopatía']] },
+  { id: 'cuello', zona: 'Cuello y cabeza', items: ['Cervicalgia', 'Cefalea tensional y migrañas', 'Cervicobraquialgia', 'Mareo de origen cervical'], enlaces: [['/que-tratamos/dolor-de-cuello/', 'Dolor de cuello'], ['/puncion-seca/', 'Punción seca']] },
+  { id: 'mandibula', zona: 'Mandíbula', items: ['Dolor de ATM', 'Bruxismo', 'Chasquidos y bloqueos', 'Pitido de oído asociado'], enlaces: [['/atm-bruxismo/', 'ATM y bruxismo']] },
+  { id: 'hombro', zona: 'Hombro y codo', items: ['Tendinopatía del hombro', 'Codo de tenista y de golfista', 'Contracturas de hombros'], enlaces: [['/que-tratamos/tendinitis/', 'Tendinitis']] },
+  { id: 'rodilla', zona: 'Cadera y rodilla', items: ['Tendón rotuliano', 'Esguinces y ligamentos de rodilla', 'Dolor crónico de rodilla', 'Prótesis de cadera y rodilla'], enlaces: [['/que-tratamos/tendinitis/', 'Tendinitis'], ['/rehabilitacion/', 'Rehabilitación']] },
+  { id: 'tobillo', zona: 'Tobillo y pie', items: ['Esguince de tobillo', 'Tendón de Aquiles', 'Esguinces de pie'], enlaces: [['/que-tratamos/esguince-de-tobillo/', 'Esguince de tobillo']] },
+  { id: 'deporte', zona: 'Lesiones deportivas', items: ['Roturas de fibras', 'Sobrecargas y contracturas', 'Vuelta al deporte', 'Preparación de competiciones'], enlaces: [['/fisioterapia-deportiva/', 'Fisioterapia deportiva'], ['/fisioterapia-ecoguiada/', 'Con ecógrafo']] },
+  { id: 'pelvico', zona: 'Suelo pélvico', items: ['Embarazo y posparto', 'Pérdidas de orina', 'Dolor pélvico', 'Diástasis abdominal'], enlaces: [['/suelo-pelvico/', 'Suelo pélvico']] },
+  { id: 'mayores', zona: 'Mayores y después de una operación', items: ['Prevención de caídas', 'Rehabilitación tras cirugía', 'Fracturas', 'Pérdida de autonomía'], enlaces: [['/rehabilitacion/', 'Rehabilitación'], ['/fisioterapia-a-domicilio/', 'A domicilio']] },
+  { id: 'circulacion', zona: 'Piernas y circulación', items: ['Piernas cansadas', 'Retención de líquidos', 'Recuperación tras el deporte'], enlaces: [['/presoterapia/', 'Presoterapia']] },
+  { id: 'cabeza', zona: 'Lo que no se ve', items: ['Ansiedad y estrés', 'Duelo', 'Autoestima', 'Dolor que se alarga y cansa'], enlaces: [['/psicologia/', 'Psicología']] },
+];
+---
+<Base
+  title="Qué tratamos: espalda, cuello, rodilla y más | Gure Fisioa"
+  description="Busca por la zona que te duele: espalda, cuello, mandíbula, hombro, rodilla, tobillo, suelo pélvico o lesiones deportivas. Fisioterapia en Basauri."
+  path={path}
+  crumbs={crumbs}
+  pageType="CollectionPage"
+>
+  <PageHero
+    crumbs={crumbs}
+    h1="Qué tratamos en Gure Fisioa"
+    titular="Dinos dónde te *duele*"
+    entradilla="No hace falta saber cómo se llama lo que tienes. Busca la zona, lee qué suele ser y, si te encaja, llámanos: lo vemos en la primera sesión."
+    wa="Hola, me duele y quería saber si me podéis tratar en Gure Fisioa."
+  />
+
+  <section class="seccion banda--blanco" aria-labelledby="fichas-t">
+    <div class="contenedor">
+      <h2 id="fichas-t" class="t-2 fichas__titulo" data-palabras>Lo más frecuente, en detalle</h2>
+      <ul class="fichas">
+        {
+          DOLENCIAS.map((d, i) => (
+            <li data-revela style={`--i:${i}`}>
+              <a href={`/que-tratamos/${d.slug}/`} class="ficha">
+                <div class="ficha__foto">
+                  <Image src={d.foto} alt="" widths={[360, 540, 720]} sizes="(max-width: 760px) 92vw, 25vw" style={`object-position:${d.fotoPos ?? '50% 50%'}`} />
+                </div>
+                <span class="t-xs ficha__zona">{d.zona}</span>
+                <span class="t-3">{d.nombre}</span>
+                <span class="t-s t-2o">{d.entradilla.split('. ')[0]}.</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="seccion banda--niebla" aria-labelledby="zonas-t">
+    <div class="contenedor zonas">
+      <nav class="zonas__indice" aria-labelledby="zonas-t">
+        <h2 id="zonas-t" class="t-2">Por zonas</h2>
+        <ul>
+          {zonas.map((z) => <li><a href={`#${z.id}`}>{z.zona}</a></li>)}
+        </ul>
+      </nav>
+      <div class="zonas__lista">
+        {
+          zonas.map((z) => (
+            <article id={z.id} class="zona" data-revela>
+              <h3 class="t-3">{z.zona}</h3>
+              <ul class="zona__items">
+                {z.items.map((it) => (
+                  <li>{it}</li>
+                ))}
+              </ul>
+              <p class="zona__enlaces">
+                {z.enlaces.map(([href, label]) => (
+                  <a class="enlace-flecha" href={href}>
+                    {label} <Icono nombre="arrow-up-right" />
+                  </a>
+                ))}
+              </p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion banda--tinta" aria-labelledby="duda-t">
+    <div class="contenedor estrecho duda">
+      <h2 id="duda-t" class="t-1" data-palabras>¿No lo ves en la <em>lista</em>?</h2>
+      <p class="t-lead t-2o" data-revela>Cuéntanoslo por teléfono o por WhatsApp. Si no es para nosotros, te lo decimos y te orientamos a quien corresponda.</p>
+      <p class="duda__tel" data-revela style="--i:1"><a class="num" href={SITE.telefonoHref}>{SITE.telefono}</a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .fichas__titulo {
+    margin-bottom: clamp(32px, 4vw, 56px);
+    max-width: 16ch;
+  }
+  .fichas {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .ficha {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-decoration: none;
+  }
+  .ficha__foto {
+    aspect-ratio: 4 / 5;
+    border-radius: var(--radio);
+    overflow: hidden;
+    background: var(--niebla);
+    margin-bottom: 10px;
+  }
+  .ficha__foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.9s var(--ease);
+  }
+  .ficha:hover .ficha__foto img {
+    transform: scale(1.04);
+  }
+  .ficha__zona {
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--agua-osc);
+  }
+  .zonas {
+    display: grid;
+    grid-template-columns: minmax(0, 0.55fr) minmax(0, 1.45fr);
+    gap: clamp(40px, 6vw, 112px);
+    align-items: start;
+  }
+  .zonas__indice {
+    position: sticky;
+    top: 110px;
+  }
+  .zonas__indice ul {
+    margin-top: 24px;
+    display: grid;
+    gap: 4px;
+  }
+  .zonas__indice a {
+    text-decoration: none;
+    color: var(--texto-2);
+    font-weight: 550;
+  }
+  .zonas__indice a:hover {
+    color: var(--texto);
+    text-decoration: underline;
+  }
+  .zonas__lista {
+    display: grid;
+    gap: 16px;
+  }
+  .zona {
+    padding: 28px 32px;
+    border-radius: var(--radio);
+    background: var(--papel);
+    scroll-margin-top: 110px;
+  }
+  .zona__items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+  }
+  .zona__items li {
+    padding: 8px 14px;
+    border-radius: var(--pildora);
+    background: var(--niebla);
+    font-size: var(--fs-s);
+    font-weight: 550;
+  }
+  .zona__enlaces {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    margin-top: 22px;
+  }
+  .duda {
+    display: grid;
+    gap: 24px;
+  }
+  .duda h2 {
+    max-width: 12ch;
+  }
+  .duda__tel a {
+    font-size: clamp(2.4rem, 1.4rem + 4vw, 4.8rem);
+    font-weight: 300;
+    letter-spacing: -0.03em;
+    text-decoration: none;
+    color: var(--agua-claro);
+  }
+  @media (max-width: 1000px) {
+    .fichas {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 860px) {
+    .zonas {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .zonas__indice {
+      position: static;
+    }
+    .zonas__indice ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+    }
+  }
+  @media (max-width: 520px) {
+    .fichas {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .ficha__foto {
+      aspect-ratio: 16 / 11;
+    }
+  }
+</style>

@@ -1,0 +1,99 @@
+---
+// 8 · Dónde y cuándo. Información práctica antes del cierre (la llamada a pedir cita está en el pie).
+import { Image } from 'astro:assets';
+import Icono from '../Icono.astro';
+import laura from '../../assets/fotos/laura-recepcion.jpg';
+import { SITE, waLink } from '../../data/site';
+---
+<section class="donde seccion banda--blanco" aria-labelledby="donde-t">
+  <div class="contenedor donde__rejilla">
+    <div class="foto donde__foto" data-revela>
+      <Image src={laura} alt="Laura Llanes, en la recepción de Gure Fisioa, sonríe con el móvil en la mano junto al portátil" widths={[480, 720, 1000]} sizes="(max-width: 860px) 92vw, 44vw" style="object-position:30% 40%" data-paralaje="8" />
+    </div>
+    <div class="donde__texto">
+      <h2 id="donde-t" class="t-1" data-palabras>Laura te busca <em>hueco</em>.</h2>
+      <p class="t-lead t-2o donde__intro" data-revela>Llama o escribe por WhatsApp. Si es urgente, dilo: Laura hace lo posible por darte cita ese mismo día.</p>
+      <dl class="donde__datos" data-revela style="--i:1">
+        <div>
+          <dt>Teléfono y WhatsApp</dt>
+          <dd><a class="num" href={SITE.telefonoHref}>{SITE.telefono}</a></dd>
+        </div>
+        <div>
+          <dt>Horario</dt>
+          <dd>Lunes a viernes, <span class="num">9:00 a 21:00</span></dd>
+        </div>
+        <div>
+          <dt>Dirección</dt>
+          <dd><a href={SITE.mapa} target="_blank" rel="noopener">{SITE.calle}, {SITE.localidad}</a><br /><span class="t-s t-2o">{SITE.barrio}, {SITE.referencia}.</span></dd>
+        </div>
+        <div>
+          <dt lang="eu">Euskaraz</dt>
+          <dd><span lang="eu">Euskaraz ere bai.</span> <span class="t-s t-2o">Estamos en el programa municipal Euskaraz barra-barra.</span></dd>
+        </div>
+      </dl>
+      <div class="donde__acciones" data-revela style="--i:2">
+        <a class="boton boton--tinta" href={waLink()} target="_blank" rel="noopener"><Icono nombre="whatsapp-logo" /> Escribir por WhatsApp</a>
+        <a class="enlace-flecha" href={SITE.mapa} target="_blank" rel="noopener">Cómo llegar <Icono nombre="arrow-up-right" /></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .donde__rejilla {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(40px, 6vw, 112px);
+    align-items: center;
+  }
+  .donde__foto {
+    aspect-ratio: 4 / 5;
+  }
+  .donde__texto h2 {
+    max-width: 10ch;
+  }
+  .donde__intro {
+    margin-top: 24px;
+  }
+  .donde__datos {
+    margin-top: 36px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 32px;
+  }
+  .donde__datos dt {
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--agua-osc);
+    margin-bottom: 6px;
+  }
+  .donde__datos dd {
+    font-size: 1.125rem;
+  }
+  .donde__datos a {
+    text-decoration: none;
+    border-bottom: 1px solid var(--linea);
+  }
+  .donde__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 28px;
+    margin-top: 40px;
+  }
+  @media (max-width: 860px) {
+    .donde__rejilla {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .donde__foto {
+      aspect-ratio: 4 / 3;
+    }
+  }
+  @media (max-width: 520px) {
+    .donde__datos {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

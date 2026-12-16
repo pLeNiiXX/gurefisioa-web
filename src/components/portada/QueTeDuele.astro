@@ -1,0 +1,169 @@
+---
+// 4 · ¿Qué te duele? Índice tipográfico por zonas: cada fila lleva a su página. En escritorio, una foto real sigue
+// al cursor por la lista (solo en las filas que tienen foto propia; no se rellena con imágenes de banco).
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Icono from '../Icono.astro';
+import ventosas from '../../assets/fotos/ventosas.jpg';
+import manos from '../../assets/fotos/manos-cervical.jpg';
+import june from '../../assets/equipo/june.jpg';
+import aitor from '../../assets/equipo/aitor.jpg';
+import patxi from '../../assets/equipo/patxi.jpg';
+import annie from '../../assets/fotos/annie-telefono.jpg';
+import jaime from '../../assets/equipo/jaime.jpg';
+
+const img = async (src: ImageMetadata) => (await getImage({ src, width: 560, format: 'webp', quality: 70 })).src;
+const filas = [
+  { zona: 'Espalda', detalle: 'Lumbalgia, hernia, ciática', href: '/que-tratamos/dolor-de-espalda/', foto: await img(ventosas) },
+  { zona: 'Cuello y cabeza', detalle: 'Cervicalgia, cefalea tensional', href: '/que-tratamos/dolor-de-cuello/', foto: await img(manos) },
+  { zona: 'Mandíbula', detalle: 'ATM y bruxismo', href: '/atm-bruxismo/' },
+  { zona: 'Hombro, codo y rodilla', detalle: 'Tendinitis y tendinopatías', href: '/que-tratamos/tendinitis/', foto: await img(patxi) },
+  { zona: 'Tobillo', detalle: 'Esguinces que no se quedan flojos', href: '/que-tratamos/esguince-de-tobillo/', foto: await img(aitor) },
+  { zona: 'Una lesión deportiva', detalle: 'Roturas, sobrecargas, vuelta al deporte', href: '/fisioterapia-deportiva/' },
+  { zona: 'Suelo pélvico', detalle: 'Embarazo, posparto, pérdidas de orina', href: '/suelo-pelvico/', foto: await img(june) },
+  { zona: 'Después de una operación', detalle: 'Rehabilitación, también en casa', href: '/rehabilitacion/', foto: await img(jaime) },
+  { zona: 'Piernas cansadas', detalle: 'Presoterapia', href: '/presoterapia/' },
+  { zona: 'Lo que no se ve', detalle: 'Ansiedad, duelo, autoestima', href: '/psicologia/', foto: await img(annie) },
+];
+---
+<section class="duele seccion banda--blanco" aria-labelledby="duele-t" data-duele>
+  <div class="contenedor">
+    <div class="duele__cabeza">
+      <h2 id="duele-t" class="t-1" data-palabras>¿Qué te <em>duele</em>?</h2>
+      <a class="enlace-flecha" href="/que-tratamos/">Todo lo que tratamos <Icono nombre="arrow-up-right" /></a>
+    </div>
+    <ul class="duele__lista">
+      {
+        filas.map((f, i) => (
+          <li data-revela style={`--i:${i % 4}`}>
+            <a href={f.href} class="duele__fila" data-foto={f.foto}>
+              <span class="duele__zona">{f.zona}</span>
+              <span class="duele__detalle t-s">{f.detalle}</span>
+              <span class="duele__flecha" aria-hidden="true">
+                <Icono nombre="arrow-right" />
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+  <div class="duele__flotante" aria-hidden="true" data-duele-foto></div>
+</section>
+
+<style>
+  .duele {
+    position: relative;
+  }
+  .duele__cabeza {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 16px 32px;
+    margin-bottom: clamp(32px, 4vw, 64px);
+  }
+  .duele__lista {
+    border-top: 1px solid var(--linea);
+  }
+  .duele__fila {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.55fr) 56px;
+    align-items: center;
+    gap: 24px;
+    padding: clamp(16px, 1.6vw, 26px) 0;
+    border-bottom: 1px solid var(--linea);
+    text-decoration: none;
+    isolation: isolate;
+  }
+  .duele__fila::before {
+    content: '';
+    position: absolute;
+    inset: 0 calc(var(--gutter) * -1);
+    z-index: -1;
+    background: var(--niebla);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.5s var(--ease);
+  }
+  .duele__fila:hover::before,
+  .duele__fila:focus-visible::before {
+    transform: scaleY(1);
+  }
+  .duele__zona {
+    font-size: clamp(1.9rem, 1.1rem + 3vw, 4rem);
+    font-weight: 330;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+    transition: transform 0.5s var(--ease);
+  }
+  .duele__fila:hover .duele__zona {
+    transform: translateX(12px);
+  }
+  .duele__detalle {
+    color: var(--texto-2);
+  }
+  .duele__flecha {
+    justify-self: end;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid var(--linea);
+    transition:
+      background-color 0.4s var(--ease),
+      color 0.4s var(--ease),
+      transform 0.5s var(--ease);
+  }
+  .duele__fila:hover .duele__flecha {
+    background: var(--tinta);
+    color: var(--sobre-oscuro);
+    transform: rotate(-45deg);
+  }
+  .duele__flotante {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 10;
+    width: 260px;
+    aspect-ratio: 4 / 5;
+    border-radius: var(--radio);
+    overflow: hidden;
+    pointer-events: none;
+    opacity: 0;
+    scale: 0.85;
+    transition:
+      opacity 0.35s var(--ease),
+      scale 0.5s var(--ease);
+    box-shadow: 0 30px 60px rgb(11 22 20 / 0.22);
+  }
+  .duele__flotante.ve {
+    opacity: 1;
+    scale: 1;
+  }
+  .duele__flotante :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  @media (max-width: 760px) {
+    .duele__fila {
+      grid-template-columns: minmax(0, 1fr) 44px;
+      gap: 4px 16px;
+    }
+    .duele__detalle {
+      grid-row: 2;
+    }
+    .duele__flecha {
+      grid-row: 1 / span 2;
+      grid-column: 2;
+      width: 44px;
+      height: 44px;
+    }
+    .duele__flotante {
+      display: none;
+    }
+  }
+</style>

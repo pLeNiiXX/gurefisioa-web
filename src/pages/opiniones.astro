@@ -1,0 +1,143 @@
+---
+// Opiniones: reseñas de Google, literales y con su autor. Sin estrellas en el schema (Google no admite reseñas
+// autodeclaradas en la ficha del propio negocio): la prueba es el enlace a la ficha de Google.
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icono from '../components/Icono.astro';
+import { RESENAS } from '../data/resenas';
+import { persona } from '../data/equipo';
+import { SITE } from '../data/site';
+
+const path = '/opiniones/';
+const crumbs = [{ name: 'Opiniones', path }];
+---
+<Base
+  title={`Opiniones de Gure Fisioa: ${SITE.google.nota} en Google | Basauri`}
+  description={`${SITE.google.total} reseñas en Google con una nota de ${SITE.google.nota}, ninguna por debajo de cuatro estrellas. Lo que cuentan los pacientes de Gure Fisioa, fisioterapia en Basauri.`}
+  path={path}
+  crumbs={crumbs}
+>
+  <PageHero
+    crumbs={crumbs}
+    h1="Opiniones de pacientes de Gure Fisioa"
+    titular="Nadie lo cuenta *mejor*"
+    entradilla={`${SITE.google.total} reseñas en Google, con una nota de ${SITE.google.nota}. Ninguna por debajo de cuatro estrellas. Estas son algunas, tal y como las escribieron.`}
+    sinAcciones
+  />
+
+  <section class="seccion banda--blanco" aria-label="Reseñas">
+    <div class="contenedor">
+      <div class="resumen" data-revela>
+        <p class="resumen__nota num">{SITE.google.nota}</p>
+        <div>
+          <div class="resumen__estrellas" aria-hidden="true">{[1, 2, 3, 4, 5].map(() => <Icono nombre="star" peso="fill" />)}</div>
+          <p class="t-4">{SITE.google.total} reseñas en Google</p>
+          <p class="t-xs t-2o">Datos de {SITE.google.fecha}.</p>
+        </div>
+        <div class="resumen__acciones">
+          <a class="boton boton--tinta" href={SITE.resenas} target="_blank" rel="noopener">Leerlas todas en Google <Icono nombre="arrow-up-right" /></a>
+        </div>
+      </div>
+
+      <ul class="muro">
+        {
+          RESENAS.map((r, i) => (
+            <li class:list={['nota', { 'nota--tinta': i % 7 === 3, 'nota--agua': i % 11 === 6 }]} data-revela style={`--i:${i % 3}`}>
+              <blockquote>
+                <p>«{r.texto}»</p>
+              </blockquote>
+              <p class="nota__autor t-s">
+                <span>{r.autor}</span>
+                {r.fisio && (
+                  <a class="t-xs" href={`/equipo/#${r.fisio}`}>
+                    sobre {persona(r.fisio).nombre}
+                  </a>
+                )}
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="t-s t-2o nota-legal">Reseñas públicas de la ficha de Gure Fisioa en Google. Se reproducen tal cual: solo se marcan los cortes con «[…]» o «…» y se corrigen erratas de tecleo.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .resumen {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 24px 40px;
+    padding: clamp(28px, 3vw, 40px);
+    border-radius: var(--radio);
+    background: var(--tinta);
+    color: var(--sobre-oscuro);
+    --texto-2: var(--sobre-oscuro-2);
+    margin-bottom: clamp(40px, 5vw, 72px);
+  }
+  .resumen__nota {
+    font-size: clamp(4.5rem, 3rem + 5vw, 8rem);
+    font-weight: 250;
+    letter-spacing: -0.06em;
+    line-height: 0.85;
+  }
+  .resumen__estrellas {
+    display: flex;
+    gap: 4px;
+    color: var(--agua);
+    margin-bottom: 8px;
+  }
+  .resumen .boton--tinta {
+    --b-bg: var(--agua);
+    --b-fg: var(--tinta);
+  }
+  .muro {
+    columns: 3 300px;
+    column-gap: 16px;
+  }
+  .nota {
+    break-inside: avoid;
+    margin-bottom: 16px;
+    padding: 28px;
+    border-radius: var(--radio);
+    background: var(--niebla);
+  }
+  .nota blockquote p {
+    font-size: 1.125rem;
+    line-height: 1.45;
+    font-weight: 500;
+  }
+  .nota--tinta {
+    background: var(--tinta);
+    color: var(--sobre-oscuro);
+  }
+  .nota--agua {
+    background: var(--agua);
+    color: var(--tinta);
+  }
+  .nota__autor {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 18px;
+    font-weight: 700;
+  }
+  .nota__autor a {
+    font-weight: 600;
+    color: inherit;
+    opacity: 0.8;
+  }
+  .nota-legal {
+    margin-top: 24px;
+  }
+  @media (max-width: 760px) {
+    .resumen {
+      grid-template-columns: auto 1fr;
+    }
+    .resumen__acciones {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

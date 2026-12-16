@@ -1,0 +1,218 @@
+---
+// 3 · La hora. Lo que más repiten sus reseñas: una hora entera, con las manos, y te explican el porqué.
+// En escritorio el capítulo se queda fijo y el reloj cuenta los minutos al ritmo del scroll. Sin JS, en móvil o con
+// «reducir movimiento», se lee como una lista normal.
+import Cita from '../Cita.astro';
+import { porTema } from '../../data/resenas';
+// El reparto real de minutos no lo sabemos: el reloj cuenta la hora y los momentos se encienden por cuartos.
+const pasos = [
+  { t: 'Escuchar', d: 'Qué te pasa, desde cuándo y qué has probado ya. Y exploramos antes de tocar nada.' },
+  { t: 'Ver', d: 'Si hace falta, con el ecógrafo: el músculo, el tendón o el ligamento, en la pantalla y delante de ti.' },
+  { t: 'Tratar', d: 'Terapia manual, osteopatía, punción seca o ejercicio. Lo que tu caso pida, con las manos casi todo el rato.' },
+  { t: 'Explicar', d: 'Qué tienes, por qué duele y qué hacer en casa. Si te sirve, te grabamos el ejercicio en el móvil. Y te decimos cuándo volver.' },
+];
+const cita = porTema('hora')[2];
+---
+<section class="hora banda--tinta" aria-labelledby="hora-t" data-hora>
+  <div class="hora__carril" data-hora-carril>
+  <div class="hora__fijo">
+    <div class="contenedor hora__rejilla">
+      <div class="hora__reloj" aria-hidden="true">
+        <svg viewBox="0 0 200 200" class="hora__esfera">
+          <circle cx="100" cy="100" r="92" class="hora__pista"></circle>
+          <circle cx="100" cy="100" r="92" class="hora__avance" pathLength="1" data-hora-avance></circle>
+        </svg>
+        <p class="hora__min num"><span class="hora__cifra"><span data-hora-min>60</span><span class="hora__prima">′</span></span></p>
+      </div>
+      <div class="hora__texto">
+        <h2 id="hora-t" class="t-1 hora__titulo" data-palabras>Una hora. Con las <em>manos</em>.</h2>
+        <p class="t-lead t-2o hora__intro" data-revela>Lo que pasa en una sesión de fisioterapia en Gure Fisioa, de principio a fin.</p>
+        <ol class="hora__pasos">
+          {
+            pasos.map((p, i) => (
+              <li class="hora__paso" data-paso={i} data-revela style={`--i:${i}`}>
+                <span class="hora__marca" aria-hidden="true" />
+                <div>
+                  <h3 class="t-3">{p.t}</h3>
+                  <p class="t-2o"><span>{p.d}</span></p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </div>
+  </div>
+  <div class="contenedor hora__cita">
+    <Cita r={cita} grande />
+  </div>
+</section>
+
+<style>
+  .hora {
+    position: relative;
+    padding-block: var(--sec);
+  }
+  .hora__rejilla {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(40px, 6vw, 120px);
+    align-items: center;
+  }
+  .hora__reloj {
+    position: relative;
+    width: min(100%, 520px);
+    aspect-ratio: 1;
+    margin-inline: auto;
+  }
+  .hora__esfera {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+  }
+  .hora__pista,
+  .hora__avance {
+    fill: none;
+    stroke-width: 1.2;
+  }
+  .hora__pista {
+    stroke: rgb(238 244 242 / 0.14);
+  }
+  .hora__avance {
+    stroke: var(--agua);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 0;
+  }
+  .hora__min {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: clamp(6rem, 3rem + 9vw, 13rem);
+    font-weight: 220;
+    letter-spacing: -0.06em;
+    line-height: 1;
+    color: var(--sobre-oscuro);
+  }
+  .hora__cifra {
+    display: inline-flex;
+    align-items: flex-start;
+    translate: 0.12em 0;
+  }
+  .hora__prima {
+    color: var(--agua);
+    font-size: 0.45em;
+    line-height: 1;
+    margin-top: 0.08em;
+  }
+  .hora__titulo {
+    max-width: 11ch;
+  }
+  .hora__intro {
+    margin-top: 20px;
+  }
+  .hora__pasos {
+    margin-top: clamp(32px, 4vw, 56px);
+    display: grid;
+    gap: 8px;
+  }
+  .hora__paso {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 16px;
+    padding: 18px 0;
+    border-top: 1px solid var(--linea);
+    transition: opacity 0.5s var(--ease);
+  }
+  .hora__marca {
+    width: 10px;
+    height: 10px;
+    margin-top: 0.85em;
+    border-radius: 50%;
+    border: 1.5px solid var(--agua-claro);
+    background: var(--agua-claro);
+    transition:
+      background-color 0.5s var(--ease),
+      border-color 0.5s var(--ease);
+  }
+  .hora__paso h3 {
+    margin-bottom: 6px;
+  }
+  .hora__paso p {
+    max-width: 46ch;
+  }
+  .hora__cita {
+    margin-top: clamp(64px, 8vw, 128px);
+  }
+
+  /* con JS en escritorio: el capítulo se fija y los pasos se encienden uno a uno */
+  :global(.js) .hora--anima {
+    padding-block: 0 var(--sec);
+  }
+  :global(.js) .hora--anima .hora__carril {
+    height: 320svh;
+  }
+  :global(.js) .hora--anima .hora__fijo {
+    position: sticky;
+    top: 0;
+    min-height: 100svh;
+    display: grid;
+    align-items: center;
+    padding-block: 96px 48px;
+  }
+  /* los momentos que no están activos se apagan con color, no con opacidad: así siguen cumpliendo el contraste AA */
+  :global(.js) .hora--anima .hora__paso h3 {
+    color: #7f8f8b;
+    transition: color 0.5s var(--ease);
+  }
+  :global(.js) .hora--anima .hora__paso .hora__marca {
+    background: transparent;
+    border-color: #7f8f8b;
+  }
+  :global(.js) .hora--anima .hora__paso.activo h3 {
+    color: var(--sobre-oscuro);
+  }
+  :global(.js) .hora--anima .hora__paso.activo .hora__marca {
+    background: var(--agua-claro);
+    border-color: var(--agua-claro);
+  }
+  :global(.js) .hora--anima .hora__pasos {
+    margin-top: 28px;
+  }
+  :global(.js) .hora--anima .hora__paso {
+    padding: 14px 0;
+  }
+  /* solo el momento activo enseña su explicación: así el capítulo cabe en una pantalla */
+  :global(.js) .hora--anima .hora__paso p {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 0.6s var(--ease),
+      opacity 0.4s var(--ease),
+      margin 0.6s var(--ease);
+    margin-top: 0;
+  }
+  :global(.js) .hora--anima .hora__paso.activo p {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    margin-top: 6px;
+  }
+  :global(.js) .hora--anima .hora__paso p > span {
+    overflow: hidden;
+  }
+  :global(.js) .hora--anima .hora__paso h3 {
+    margin-bottom: 0;
+  }
+  @media (max-width: 900px) {
+    .hora__rejilla {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .hora__reloj {
+      width: min(70%, 320px);
+    }
+  }
+</style>

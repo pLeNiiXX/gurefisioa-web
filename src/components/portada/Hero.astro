@@ -1,0 +1,168 @@
+---
+// 1 · La pregunta. Vídeo a sangre hecho con sus fotos (paralaje por profundidad, sin inventar píxeles).
+// El póster es el primer fotograma del vídeo: la página pinta al instante y el vídeo entra después, sin salto.
+import { getImage } from 'astro:assets';
+import Icono from '../Icono.astro';
+import posterH from '../../assets/cine/cabecera-h.png';
+import posterV from '../../assets/cine/cabecera-v.png';
+
+const ph = await getImage({ src: posterH, width: 1600, format: 'avif', quality: 60 });
+const phW = await getImage({ src: posterH, width: 1600, format: 'webp', quality: 72 });
+const pv = await getImage({ src: posterV, width: 720, format: 'avif', quality: 60 });
+---
+<section class="hero banda--tinta" aria-labelledby="hero-t" data-hero>
+  <div class="hero__media" data-hero-media>
+    <picture>
+      <source media="(max-width: 760px)" srcset={pv.src} type="image/avif" />
+      <source srcset={ph.src} type="image/avif" />
+      <img src={phW.src} alt="" width="1600" height="900" fetchpriority="high" decoding="async" class="hero__poster" />
+    </picture>
+    <video class="hero__video" data-cine muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
+      <source data-src="/media/cine/cabecera-720x1280-av1.mp4" data-media="(max-width: 760px)" type='video/mp4; codecs="av01.0.05M.08"' />
+      <source data-src="/media/cine/cabecera-720x1280.mp4" data-media="(max-width: 760px)" type="video/mp4" />
+      <source data-src="/media/cine/cabecera-1920-av1.mp4" data-media="(min-width: 761px)" type='video/mp4; codecs="av01.0.08M.08"' />
+      <source data-src="/media/cine/cabecera-1600.mp4" data-media="(min-width: 761px)" type="video/mp4" />
+    </video>
+    <div class="hero__velo" aria-hidden="true"></div>
+  </div>
+
+  <div class="hero__contenido contenedor" data-hero-texto>
+    <h1 id="hero-t" class="hero__h1">
+      <span class="antetitulo hero__kicker">Fisioterapia y osteopatía en Basauri</span>
+      <span class="t-giga hero__titular" data-palabras>Y a ti, ¿quién te <em>trata</em>?</span>
+    </h1>
+    <div class="hero__pie">
+      <p class="t-lead hero__sub" data-revela style="--i:4">Sesiones de una hora, con las manos, y alguien que te explica por qué te duele.</p>
+      <div class="hero__acciones" data-revela style="--i:5">
+        <a class="boton boton--agua" href="/cita/" data-magnetico>Pide cita <Icono nombre="arrow-right" /></a>
+        <a class="boton boton--linea" href="/equipo/">Conoce al equipo</a>
+      </div>
+    </div>
+  </div>
+
+  <button class="hero__pausa" type="button" data-pausa aria-pressed="false" aria-label="Pausar el movimiento" title="Pausar el movimiento">
+    <span class="hero__pausa-on"><Icono nombre="pause" /></span>
+    <span class="hero__pausa-off"><Icono nombre="play" /></span>
+  </button>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: grid;
+    align-items: end;
+    overflow: clip;
+    isolation: isolate;
+  }
+  .hero__media {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    transform-origin: 50% 0%;
+  }
+  .hero__poster,
+  .hero__video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 38% 50%;
+  }
+  .hero__video {
+    opacity: 0;
+    transition: opacity 1.2s var(--ease);
+  }
+  .hero__video:global(.rodando) {
+    opacity: 1;
+  }
+  .hero__velo {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgb(11 22 20 / 0.55) 0%, rgb(11 22 20 / 0.05) 28%, rgb(11 22 20 / 0.35) 55%, rgb(11 22 20 / 0.92) 100%),
+      linear-gradient(90deg, rgb(11 22 20 / 0.55) 0%, rgb(11 22 20 / 0) 60%);
+  }
+  .hero__contenido {
+    padding-top: 140px;
+    padding-bottom: clamp(40px, 6vh, 72px);
+  }
+  .hero__h1 {
+    font-weight: inherit;
+  }
+  .hero__kicker {
+    display: flex;
+    margin-bottom: clamp(16px, 2vh, 24px);
+    color: var(--agua-claro);
+  }
+  .hero__titular {
+    display: block;
+    max-width: 9.5ch;
+    color: var(--sobre-oscuro);
+  }
+  .hero__pie {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 24px 48px;
+    margin-top: clamp(24px, 4vh, 44px);
+  }
+  .hero__sub {
+    max-width: 34ch;
+    color: var(--sobre-oscuro);
+  }
+  .hero__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .hero__pausa {
+    position: absolute;
+    right: var(--gutter);
+    top: 104px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--sobre-oscuro);
+    background: rgb(11 22 20 / 0.45);
+    border: 1px solid rgb(238 244 242 / 0.22);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+  .hero__pausa :global(.icono) {
+    width: 18px;
+    height: 18px;
+  }
+  .hero__pausa-off,
+  .hero__pausa[aria-pressed='true'] .hero__pausa-on {
+    display: none;
+  }
+  .hero__pausa[aria-pressed='true'] .hero__pausa-off {
+    display: block;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero__pausa {
+      display: none;
+    }
+  }
+  @media (max-width: 760px) {
+    .hero__poster,
+    .hero__video {
+      object-position: 50% 50%;
+    }
+    .hero__velo {
+      background: linear-gradient(180deg, rgb(11 22 20 / 0.5) 0%, rgb(11 22 20 / 0.1) 30%, rgb(11 22 20 / 0.55) 58%, rgb(11 22 20 / 0.95) 100%);
+    }
+    .hero__acciones .boton {
+      flex: 1 1 auto;
+    }
+    .hero__pausa {
+      top: 92px;
+    }
+  }
+</style>

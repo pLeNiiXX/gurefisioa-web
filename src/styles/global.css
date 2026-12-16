@@ -1,0 +1,511 @@
+/*
+  Gure Fisioa · sistema visual
+  - Tinta (verde casi negro) para las bandas de cine, blanco frío y niebla para leer. Un solo acento: agua, el turquesa de su marca.
+  - Una familia: Urbanist (geométrica, «a» de un piso como el «isioa» del logo). Énfasis en cursiva de la misma familia.
+  - Radios: todo lo que se pulsa es píldora; fotos y tarjetas, 20 px. No hay más radios.
+  - Capas (z-index): contenido 0 · pegajosos 10 · cabecera 50 · menú 60 · saltar al contenido 100.
+*/
+
+:root {
+  --tinta: #0b1614;
+  --tinta-2: #13221f;
+  --tinta-3: #1c2e2a;
+  --blanco: #f4f7f6;
+  --papel: #fbfcfc;
+  --niebla: #e4ece9;
+  --texto: #0f1b19;
+  --texto-2: #3b4a46;
+  --linea: #cfdad6;
+  --agua: #2bb3a0;
+  --agua-claro: #7fd6c8;
+  --agua-osc: #0e7466;
+  --sobre-oscuro: #eef4f2;
+  --sobre-oscuro-2: #a9bab5;
+
+  --radio: 20px;
+  --pildora: 999px;
+
+  --f: 'Urbanist Variable', 'Urbanist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fs-giga: clamp(3.1rem, 1.2rem + 8.2vw, 10.5rem);
+  --fs-1: clamp(2.5rem, 1.3rem + 5.2vw, 6.4rem);
+  --fs-2: clamp(2rem, 1.25rem + 3.2vw, 4.2rem);
+  --fs-3: clamp(1.45rem, 1.15rem + 1.3vw, 2.2rem);
+  --fs-4: clamp(1.18rem, 1.08rem + 0.45vw, 1.45rem);
+  --fs-lead: clamp(1.14rem, 1.04rem + 0.5vw, 1.42rem);
+  --fs-base: 1.0625rem;
+  --fs-s: 0.9375rem;
+  --fs-xs: 0.8125rem;
+
+  --gutter: clamp(16px, 4vw, 56px);
+  --max: 1380px;
+  --sec: clamp(88px, 7vw + 48px, 176px);
+
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: 96px;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  background: var(--blanco);
+  color: var(--texto);
+  font-family: var(--f);
+  font-size: var(--fs-base);
+  font-weight: 500;
+  line-height: 1.6;
+  font-feature-settings: 'kern', 'liga';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+img,
+video,
+svg {
+  display: block;
+  max-width: 100%;
+}
+img,
+video {
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+figure,
+blockquote,
+dl,
+dd {
+  margin: 0;
+}
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--agua-osc);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+/* sobre fondos oscuros o agua, el foco cambia de color para seguir por encima de 3:1 */
+.banda--tinta :focus-visible,
+.cabecera :focus-visible,
+.tarjeta--tinta :focus-visible,
+.pie :focus-visible {
+  outline-color: var(--agua-claro);
+}
+.banda--agua :focus-visible,
+.tarjeta--agua :focus-visible,
+.canal--agua:focus-visible {
+  outline-color: var(--tinta);
+}
+
+::selection {
+  background: var(--agua-claro);
+  color: var(--tinta);
+}
+
+.skip-link {
+  position: fixed;
+  left: 16px;
+  top: -80px;
+  z-index: 100;
+  background: var(--agua);
+  color: var(--tinta);
+  font-weight: 700;
+  padding: 12px 20px;
+  border-radius: var(--pildora);
+  text-decoration: none;
+  transition: top 0.2s var(--ease);
+}
+.skip-link:focus {
+  top: 16px;
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ───────── retícula */
+.contenedor {
+  width: 100%;
+  max-width: calc(var(--max) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.estrecho {
+  max-width: calc(880px + var(--gutter) * 2);
+}
+.seccion {
+  padding-block: var(--sec);
+}
+
+/* ───────── bandas */
+.banda--tinta {
+  background: var(--tinta);
+  color: var(--sobre-oscuro);
+  --texto-2: var(--sobre-oscuro-2);
+  --linea: rgb(238 244 242 / 0.14);
+  --acento-texto: var(--agua-claro);
+}
+.banda--blanco {
+  background: var(--blanco);
+  --acento-texto: var(--agua-osc);
+}
+.banda--papel {
+  background: var(--papel);
+  --acento-texto: var(--agua-osc);
+}
+.banda--niebla {
+  background: var(--niebla);
+  --acento-texto: var(--agua-osc);
+  --texto-2: #3a4a46;
+}
+.banda--agua {
+  background: var(--agua);
+  color: var(--tinta);
+  --texto-2: #123a33;
+  --linea: rgb(11 22 20 / 0.2);
+  --acento-texto: var(--tinta);
+}
+
+/* ───────── tipografía */
+.t-giga,
+.t-1,
+.t-2,
+.t-3 {
+  font-weight: 330;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+.t-giga {
+  font-size: var(--fs-giga);
+  letter-spacing: -0.05em;
+  line-height: 0.92;
+  font-weight: 300;
+}
+.t-1 {
+  font-size: var(--fs-1);
+}
+.t-2 {
+  font-size: var(--fs-2);
+  line-height: 1.02;
+}
+.t-3 {
+  font-size: var(--fs-3);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  font-weight: 450;
+}
+.t-4 {
+  font-size: var(--fs-4);
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.t-lead {
+  font-size: var(--fs-lead);
+  line-height: 1.5;
+  font-weight: 500;
+  text-wrap: pretty;
+  max-width: 44ch;
+}
+.t-s {
+  font-size: var(--fs-s);
+}
+.t-xs {
+  font-size: var(--fs-xs);
+  letter-spacing: 0.01em;
+}
+.t-2o {
+  color: var(--texto-2);
+}
+.texto p + p {
+  margin-top: 1em;
+}
+.texto {
+  max-width: 62ch;
+  text-wrap: pretty;
+}
+/* énfasis: cursiva de la misma familia, en agua. Holgura abajo para los trazos descendentes */
+.t-giga em,
+.t-1 em,
+.t-2 em,
+.t-3 em {
+  font-style: italic;
+  color: var(--acento-texto, var(--agua-osc));
+  padding-right: 0.04em;
+}
+.antetitulo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--acento-texto, var(--agua-osc));
+}
+.num {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* ───────── botones (píldora) */
+.boton {
+  --b-bg: var(--tinta);
+  --b-fg: var(--sobre-oscuro);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 24px 0 26px;
+  border-radius: var(--pildora);
+  background: var(--b-bg);
+  color: var(--b-fg);
+  font-weight: 650;
+  font-size: 1rem;
+  letter-spacing: 0.005em;
+  text-decoration: none;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  transition:
+    background-color 0.35s var(--ease),
+    color 0.35s var(--ease),
+    border-color 0.35s var(--ease),
+    transform 0.35s var(--ease);
+  will-change: transform;
+}
+.boton svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  transition: transform 0.4s var(--ease);
+}
+.boton:hover svg {
+  transform: translateX(3px);
+}
+.boton:active {
+  transform: scale(0.98);
+}
+.boton--agua {
+  --b-bg: var(--agua);
+  --b-fg: var(--tinta);
+}
+.boton--agua:hover {
+  --b-bg: var(--agua-claro);
+}
+.boton--tinta:hover {
+  --b-bg: var(--tinta-3);
+}
+.boton--linea {
+  --b-bg: transparent;
+  --b-fg: currentColor;
+  border-color: currentColor;
+}
+.banda--tinta .boton--linea {
+  border-color: rgb(238 244 242 / 0.4);
+}
+.boton--linea:hover {
+  --b-bg: rgb(127 214 200 / 0.12);
+}
+.boton--pequeno {
+  min-height: 44px;
+  padding: 0 18px 0 20px;
+  font-size: 0.9375rem;
+}
+.enlace-flecha {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 650;
+  text-decoration: none;
+  color: var(--acento-texto, var(--agua-osc));
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 2px;
+}
+.enlace-flecha svg {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.35s var(--ease);
+}
+.enlace-flecha:hover svg {
+  transform: translate(2px, -2px);
+}
+
+/* ───────── fotos */
+.foto {
+  border-radius: var(--radio);
+  overflow: hidden;
+  background: var(--niebla);
+}
+.foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ───────── entrada al hacer scroll (solo con JS; sin JS todo se ve) */
+.js [data-revela] {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+}
+.js [data-revela].visto {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 1s var(--ease),
+    transform 1.1s var(--ease);
+  transition-delay: calc(var(--i, 0) * 80ms);
+}
+.linea-mascara {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.js [data-palabras] .p {
+  display: inline-block;
+  transform: translate3d(0, 105%, 0);
+}
+.js [data-palabras].visto .p {
+  transform: none;
+  transition: transform 1.05s var(--ease);
+  transition-delay: calc(var(--i, 0) * 55ms);
+}
+.js [data-palabras] .pm {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+
+/* pausa global (botón del vídeo): también detiene la marquesina */
+.pausa [data-marquesina] * {
+  animation-play-state: paused !important;
+}
+
+/* ───────── transiciones entre páginas (View Transitions entre documentos) */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root) {
+  animation: vt-sale 0.55s var(--ease-io) both;
+}
+::view-transition-new(root) {
+  animation: vt-entra 0.85s var(--ease) both;
+}
+::view-transition-group(cabecera) {
+  z-index: 50;
+}
+::view-transition-old(cabecera),
+::view-transition-new(cabecera) {
+  animation: none;
+}
+@keyframes vt-sale {
+  to {
+    opacity: 0.35;
+    transform: translateY(-4vh) scale(0.985);
+    filter: blur(2px);
+  }
+}
+@keyframes vt-entra {
+  from {
+    clip-path: inset(100% 0 0 0 round 28px 28px 0 0);
+    transform: translateY(6vh);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 0);
+    transform: none;
+  }
+}
+
+/* al imprimir se ve todo, sin animaciones pendientes */
+@media print {
+  .js [data-revela],
+  .js [data-palabras] .p {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .cabecera,
+  .hero__pausa,
+  video {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .js [data-revela],
+  .js [data-palabras] .p {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}

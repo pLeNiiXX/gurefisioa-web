@@ -1,0 +1,162 @@
+---
+// 5 · Bajo el mismo techo. Tarjetas que se apilan al bajar: todo lo que ofrece la clínica, una encima de otra.
+// Sin JS (o con «reducir movimiento») son tarjetas normales una debajo de otra.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Icono from '../Icono.astro';
+import Manos from '../Manos.astro';
+import manos from '../../assets/fotos/manos-cervical.jpg';
+import annie from '../../assets/fotos/annie-consulta.jpg';
+import guillermo from '../../assets/equipo/guillermo.jpg';
+import jaime from '../../assets/equipo/jaime.jpg';
+
+interface Tarjeta {
+  titulo: string;
+  texto: string;
+  lista: string;
+  href: string;
+  cta: string;
+  foto?: ImageMetadata;
+  alt?: string;
+  pos?: string;
+  tono: 'tinta' | 'papel' | 'agua' | 'niebla';
+}
+const tarjetas: Tarjeta[] = [
+  { titulo: 'Fisioterapia y osteopatía', texto: 'Cinco fisios, una hora por sesión y un ecógrafo cuando hace falta ver lo que hay debajo.', lista: 'Osteopatía, punción seca, deportiva, suelo pélvico, ATM y rehabilitación.', href: '/fisioterapia/', cta: 'Ver tratamientos', foto: manos, alt: 'Manos de un fisioterapeuta de Gure Fisioa tratando el cuello de un paciente', pos: '30% 50%', tono: 'tinta' },
+  { titulo: 'Psicología', texto: 'Con Annie, psicóloga sanitaria y neuropsicóloga. A tu ritmo y sin juzgar.', lista: 'Ansiedad, duelo, autoestima, pareja, infantil y neuropsicología.', href: '/psicologia/', cta: 'Ver psicología', foto: annie, alt: 'Annie Pérez, psicóloga de Gure Fisioa, en su consulta', pos: '62% 40%', tono: 'papel' },
+  { titulo: 'Nutrición', texto: 'Para cuando comer es parte del problema: el intestino, un tratamiento o una operación.', lista: 'Digestivo, SIBO, oncología, TCA, enfermedad renal y cirugía bariátrica.', href: '/nutricion/', cta: 'Ver nutrición', tono: 'agua' },
+  { titulo: 'Entrenamiento y presoterapia', texto: 'Guillermo te entrena para que no te vuelvas a lesionar. Y media hora de presoterapia para las piernas cansadas.', lista: 'Entrenador personal, triatlón, oposiciones y presoterapia.', href: '/entrenamiento-personal/', cta: 'Ver entrenamiento', foto: guillermo, alt: 'Guillermo Kelly, entrenador personal de Gure Fisioa', pos: '50% 30%', tono: 'niebla' },
+  { titulo: 'A domicilio', texto: 'Si no puedes venir, vamos. Basauri, Etxebarri, Galdakao, Arrigorriaga y alrededores.', lista: 'Fisioterapia, rehabilitación y mayores. También psicología y nutrición.', href: '/fisioterapia-a-domicilio/', cta: 'Ver domicilio', foto: jaime, alt: 'Jaime González, fisioterapeuta de Gure Fisioa que atiende a domicilio', pos: '50% 25%', tono: 'tinta' },
+];
+---
+<section class="techo seccion banda--niebla" aria-labelledby="techo-t" data-techo>
+  <div class="contenedor">
+    <h2 id="techo-t" class="t-1 techo__titulo" data-palabras>Cuando no es solo el <em>músculo</em>.</h2>
+    <p class="t-lead t-2o techo__intro" data-revela>Todo bajo el mismo techo, en Uribarri 6. Y si hace falta, los que te tratan se coordinan.</p>
+    <ol class="techo__pila">
+      {
+        tarjetas.map((t, i) => (
+          <li class:list={['tarjeta', `tarjeta--${t.tono}`]} style={`--n:${i}`} data-tarjeta>
+            <div class="tarjeta__texto">
+              <h3 class="t-2">{t.titulo}</h3>
+              <p class="t-lead tarjeta__desc">{t.texto}</p>
+              <p class="t-s tarjeta__lista">{t.lista}</p>
+              <a class="boton boton--pequeno tarjeta__cta" href={t.href}>
+                {t.cta} <Icono nombre="arrow-right" />
+              </a>
+            </div>
+            <div class="tarjeta__visual">
+              {t.foto ? (
+                <Image src={t.foto} alt={t.alt ?? ''} widths={[480, 720, 960]} sizes="(max-width: 860px) 90vw, 40vw" style={`object-position:${t.pos}`} />
+              ) : (
+                <div class="tarjeta__manos">
+                  <Manos />
+                </div>
+              )}
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .techo__titulo {
+    max-width: 12ch;
+  }
+  .techo__intro {
+    margin-top: 20px;
+  }
+  .techo__pila {
+    margin-top: clamp(40px, 5vw, 80px);
+    display: grid;
+    gap: 24px;
+  }
+  .tarjeta {
+    position: sticky;
+    top: calc(96px + var(--n) * 14px);
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    min-height: min(78svh, 620px);
+    border-radius: 28px;
+    overflow: hidden;
+    transform-origin: 50% 0;
+    box-shadow: 0 -12px 40px rgb(11 22 20 / 0.08);
+  }
+  .tarjeta--tinta {
+    background: var(--tinta);
+    color: var(--sobre-oscuro);
+    --texto-2: var(--sobre-oscuro-2);
+  }
+  .tarjeta--papel {
+    background: var(--papel);
+  }
+  .tarjeta--agua {
+    background: var(--agua);
+    color: var(--tinta);
+    --texto-2: #123a33;
+  }
+  .tarjeta--niebla {
+    background: #d7e2de;
+  }
+  .tarjeta__texto {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: clamp(28px, 4vw, 56px);
+  }
+  .tarjeta__desc {
+    max-width: 30ch;
+  }
+  .tarjeta__lista {
+    color: var(--texto-2);
+    max-width: 40ch;
+  }
+  .tarjeta__cta {
+    margin-top: auto;
+    align-self: flex-start;
+  }
+  .tarjeta--tinta .tarjeta__cta {
+    --b-bg: var(--agua);
+    --b-fg: var(--tinta);
+  }
+  .tarjeta__visual {
+    position: relative;
+    min-height: 280px;
+  }
+  .tarjeta__visual img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .tarjeta__manos {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 12%;
+    color: var(--tinta);
+  }
+  @media (max-width: 860px) {
+    .tarjeta {
+      grid-template-columns: minmax(0, 1fr);
+      top: calc(84px + var(--n) * 10px);
+      min-height: 0;
+    }
+    .tarjeta__visual {
+      order: -1;
+      min-height: 0;
+      aspect-ratio: 16 / 10;
+    }
+  }
+  /* en pantallas bajas o muy estrechas la tarjeta no cabe entera: sin apilado, para que su botón siempre se vea */
+  @media (prefers-reduced-motion: reduce), (max-height: 760px), (max-width: 480px) {
+    .tarjeta {
+      position: relative;
+      top: auto;
+    }
+  }
+</style>

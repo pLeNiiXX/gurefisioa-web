@@ -1,0 +1,15 @@
+---
+// Logotipo de Gure Fisioa, vectorizado de su PNG (herramientas/manos.py). Hereda el color del texto.
+import datos from '../data/manos.json';
+interface Props {
+  class?: string;
+  titulo?: string;
+  /** En línea (cabecera: se pinta al instante) o desde el sprite cacheado /marca.svg (resto) */
+  enLinea?: boolean;
+}
+const { class: clase, titulo = 'Gure Fisioa', enLinea = false } = Astro.props;
+const { w, h, d } = datos.logo;
+---
+<svg class:list={['logo', clase]} viewBox={`0 0 ${w} ${h}`} role="img" aria-label={titulo}>
+  {enLinea ? <path fill="currentColor" fill-rule="evenodd" d={d} /> : <use href="/marca.svg#logo" fill="currentColor" />}
+</svg>

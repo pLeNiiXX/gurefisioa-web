@@ -1,0 +1,83 @@
+---
+// Enlazado interno: cada página acaba ofreciendo lo que suele ir con ella.
+import Icono from './Icono.astro';
+interface Props {
+  items: { href: string; titulo: string; texto: string }[];
+  titulo?: string;
+}
+const { items, titulo = 'Suele ir de la mano' } = Astro.props;
+---
+<section class="rel seccion banda--niebla" aria-labelledby="rel-t">
+  <div class="contenedor">
+    <h2 id="rel-t" class="t-2 rel__titulo" data-palabras>{titulo}</h2>
+    <ul class="rel__lista">
+      {
+        items.map((it, i) => (
+          <li data-revela style={`--i:${i}`}>
+            <a href={it.href} class="rel__item">
+              <span class="t-3 rel__nombre">{it.titulo}</span>
+              <span class="t-s t-2o rel__texto">{it.texto}</span>
+              <span class="rel__flecha" aria-hidden="true">
+                <Icono nombre="arrow-up-right" />
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .rel__titulo {
+    max-width: 16ch;
+    margin-bottom: clamp(32px, 4vw, 56px);
+  }
+  .rel__lista {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .rel__item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    height: 100%;
+    min-height: 220px;
+    padding: 28px 28px 32px;
+    border-radius: var(--radio);
+    background: var(--papel);
+    text-decoration: none;
+    transition:
+      background-color 0.4s var(--ease),
+      color 0.4s var(--ease);
+  }
+  .rel__texto {
+    max-width: 30ch;
+  }
+  .rel__flecha {
+    margin-top: auto;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--niebla);
+    transition:
+      transform 0.5s var(--ease),
+      background-color 0.4s var(--ease);
+  }
+  .rel__item:hover {
+    background: var(--tinta);
+    color: var(--sobre-oscuro);
+  }
+  .rel__item:hover .rel__texto {
+    color: var(--sobre-oscuro-2);
+  }
+  .rel__item:hover .rel__flecha {
+    background: var(--agua);
+    color: var(--tinta);
+    transform: rotate(45deg);
+  }
+</style>

@@ -1,0 +1,275 @@
+---
+// Pie: cierra todas las páginas con la pregunta de la marca y los datos de siempre (NAP idéntico al de Google).
+import Logo from './Logo.astro';
+import Manos from './Manos.astro';
+import Icono from './Icono.astro';
+import { SITE, waLink } from '../data/site';
+import { SERVICIOS } from '../data/servicios';
+
+interface Props {
+  /** Oculta el bloque de cierre en páginas que ya terminan con una llamada a pedir cita */
+  sinCierre?: boolean;
+}
+const { sinCierre = false } = Astro.props;
+const anio = new Date().getFullYear();
+---
+<footer class="pie banda--tinta" lang="es">
+  {
+    !sinCierre && (
+      <section class="cierre contenedor" aria-labelledby="cierre-titulo">
+        <div class="cierre__manos" aria-hidden="true">
+          <Manos trazar id="manos-pie" />
+        </div>
+        <h2 id="cierre-titulo" class="t-giga cierre__titulo" data-palabras>
+          Y a ti, ¿quién te <em>trata</em>?
+        </h2>
+        <p class="t-lead t-2o cierre__texto" data-revela>
+          Llama, escribe o pásate por Uribarri 6. Te explicamos qué te pasa y cómo lo vamos a tratar.
+        </p>
+        <div class="cierre__acciones" data-revela style="--i:1">
+          <a class="boton boton--agua" href="/cita/" data-magnetico>
+            Pide cita <Icono nombre="arrow-right" />
+          </a>
+          <a class="boton boton--linea" href={SITE.telefonoHref}>
+            <Icono nombre="phone" /> <span class="num">{SITE.telefono}</span>
+          </a>
+          <a class="boton boton--linea" href={waLink()} rel="noopener" target="_blank">
+            <Icono nombre="whatsapp-logo" /> Escribir por WhatsApp
+          </a>
+        </div>
+      </section>
+    )
+  }
+
+  <div class="datos contenedor">
+    <div class="datos__marca">
+      <a href="/" aria-label="Gure Fisioa, portada"><Logo class="datos__logo" /></a>
+      <p class="t-s t-2o">Fisioterapia, osteopatía, nutrición y psicología en Basauri.</p>
+      <div class="redes">
+        <a href={SITE.instagram} rel="noopener" target="_blank" aria-label="Instagram de Gure Fisioa"><Icono nombre="instagram-logo" /></a>
+        <a href={SITE.facebook} rel="noopener" target="_blank" aria-label="Facebook de Gure Fisioa"><Icono nombre="facebook-logo" /></a>
+        <a href={SITE.resenas} rel="noopener" target="_blank" aria-label="Reseñas de Gure Fisioa en Google"><Icono nombre="google-logo" /></a>
+      </div>
+    </div>
+
+    <div class="datos__col">
+      <h2 class="datos__titulo">Dónde</h2>
+      <address>
+        <a href={SITE.mapa} rel="noopener" target="_blank">
+          {SITE.nombre}<br />
+          {SITE.calle}<br />
+          {SITE.cp} {SITE.localidad}, {SITE.provincia}
+        </a>
+      </address>
+      <p class="t-s t-2o">{SITE.barrio}, {SITE.referencia}.</p>
+    </div>
+
+    <div class="datos__col">
+      <h2 class="datos__titulo">Cuándo</h2>
+      <dl class="horario">
+        {
+          SITE.horario.map((h) => (
+            <div>
+              <dt>{h.dias}</dt>
+              <dd class="num">{h.horas}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <p class="t-s"><a href={SITE.telefonoHref} class="num">{SITE.telefono}</a><br /><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+    </div>
+
+    <nav class="datos__col" aria-label="Tratamientos" id="pie-nav">
+      <h2 class="datos__titulo">Tratamientos</h2>
+      <ul class="lista-pie lista-pie--dos">
+        <li><a href="/fisioterapia/">Fisioterapia</a></li>
+        {SERVICIOS.map((s) => <li><a href={`/${s.slug}/`}>{s.corto}</a></li>)}
+      </ul>
+    </nav>
+
+    <nav class="datos__col" aria-label="Gure Fisioa">
+      <h2 class="datos__titulo">Gure Fisioa</h2>
+      <ul class="lista-pie">
+        <li><a href="/que-tratamos/">Qué tratamos</a></li>
+        <li><a href="/equipo/">Equipo e historia</a></li>
+        <li><a href="/opiniones/">Opiniones</a></li>
+        <li><a href="/preguntas-frecuentes/">Preguntas frecuentes</a></li>
+        <li><a href="/cita/">Pide cita</a></li>
+        <li><a href="/eu/" hreflang="eu" lang="eu">Euskaraz</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="legal contenedor t-xs">
+    <p>© {anio} {SITE.nombre}. Euskaraz ere bai.</p>
+    <ul>
+      <li><a href="/aviso-legal/">Aviso legal</a></li>
+      <li><a href="/politica-de-privacidad/">Privacidad</a></li>
+      <li><a href="/politica-de-cookies/">Cookies</a></li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .pie {
+    position: relative;
+    overflow: hidden;
+  }
+  .cierre {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.5fr);
+    grid-template-areas:
+      'titulo manos'
+      'texto manos'
+      'acciones manos';
+    column-gap: clamp(24px, 5vw, 80px);
+    padding-top: var(--sec);
+    padding-bottom: clamp(72px, 8vw, 128px);
+    border-bottom: 1px solid var(--linea);
+  }
+  .cierre__titulo {
+    grid-area: titulo;
+    max-width: 11ch;
+  }
+  .cierre__texto {
+    grid-area: texto;
+    margin-top: 28px;
+  }
+  .cierre__acciones {
+    grid-area: acciones;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 36px;
+  }
+  .cierre__manos {
+    grid-area: manos;
+    align-self: center;
+    color: var(--agua-claro);
+    opacity: 0.9;
+  }
+  .datos {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr 1.3fr 1fr;
+    gap: 40px 32px;
+    padding-block: 64px 48px;
+  }
+  .datos__marca {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 30ch;
+  }
+  .datos__marca :global(.datos__logo) {
+    width: 132px;
+  }
+  .redes {
+    display: flex;
+    gap: 6px;
+  }
+  .redes a {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid var(--linea);
+    transition: background-color 0.3s var(--ease);
+  }
+  .redes a:hover {
+    background: rgb(238 244 242 / 0.08);
+  }
+  .redes :global(.icono) {
+    width: 20px;
+    height: 20px;
+  }
+  .datos__titulo {
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--agua-claro);
+    margin-bottom: 14px;
+  }
+  address {
+    font-style: normal;
+  }
+  .datos a {
+    text-decoration: none;
+  }
+  .datos a:hover {
+    text-decoration: underline;
+  }
+  .datos__col > * + * {
+    margin-top: 12px;
+  }
+  .horario div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    max-width: 240px;
+  }
+  .horario dt {
+    color: var(--texto-2);
+  }
+  .lista-pie li + li {
+    margin-top: 6px;
+  }
+  .lista-pie--dos {
+    columns: 2;
+    column-gap: 20px;
+  }
+  .lista-pie--dos li {
+    break-inside: avoid;
+  }
+  .legal {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px 24px;
+    padding-block: 24px 32px;
+    border-top: 1px solid var(--linea);
+    color: var(--texto-2);
+  }
+  .legal ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .legal a {
+    text-decoration: none;
+  }
+  .legal a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 1100px) {
+    .datos {
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+    .datos__marca {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (max-width: 760px) {
+    .cierre {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: 'manos' 'titulo' 'texto' 'acciones';
+    }
+    .cierre__manos {
+      width: min(62%, 280px);
+      margin-bottom: 32px;
+    }
+    .datos {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 480px) {
+    .datos {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .cierre__acciones .boton {
+      width: 100%;
+    }
+  }
+</style>

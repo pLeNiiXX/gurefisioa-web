@@ -1,0 +1,281 @@
+---
+// Índice de tratamientos de fisioterapia. Conserva la URL de la web actual (/fisioterapia/).
+// No compite con la portada por «fisioterapia Basauri»: esta página es la de las técnicas.
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Preguntas from '../components/Preguntas.astro';
+import Relacionados from '../components/Relacionados.astro';
+import Cita from '../components/Cita.astro';
+import Icono from '../components/Icono.astro';
+import Manos from '../components/Manos.astro';
+import ventosas from '../assets/fotos/ventosas.jpg';
+import asier from '../assets/fotos/asier-titulos.jpg';
+import { SERVICIOS } from '../data/servicios';
+import { porTema } from '../data/resenas';
+import { faqNode, terapiaNode } from '../lib/seo';
+
+const path = '/fisioterapia/';
+const crumbs = [{ name: 'Tratamientos', path }];
+const fisio = SERVICIOS.filter((s) => s.grupo === 'fisioterapia');
+const tecnicas = [
+  { t: 'Terapia manual', d: 'Movilizaciones, masaje terapéutico y técnicas de tejido blando. Es la base de casi todas las sesiones.' },
+  { t: 'Ejercicio terapéutico', d: 'Lo que hace que la mejoría dure. Te enseñamos los ejercicios y, si quieres, te los grabamos en el móvil.' },
+  { t: 'RPG', d: 'Reeducación Postural Global: posturas activas y mantenidas que trabajan cadenas musculares completas. Útil en dolor de espalda de largo recorrido.' },
+  { t: 'Método Busquet', d: 'Lee el cuerpo como un conjunto de cadenas musculares relacionadas, para tratar la disfunción de forma global.' },
+  { t: 'Ventosas', d: 'Copas de succión que levantan la piel y el tejido de debajo. Se combinan con la terapia manual en contracturas y sobrecargas.' },
+  { t: 'Vendaje funcional y kinesiotaping', d: 'Para proteger una articulación o ayudar a un músculo mientras se recupera, sobre todo en lesiones deportivas.' },
+];
+const faqs = [
+  { q: '¿Necesito un volante del médico para ir al fisio?', a: 'No. Puedes pedir cita directamente. Si tienes informes o pruebas (resonancia, ecografía, informe del traumatólogo), tráelos a la primera sesión.' },
+  { q: '¿Cuánto dura una sesión?', a: 'Alrededor de una hora. La primera incluye la entrevista y la exploración, además del tratamiento.' },
+  { q: '¿Qué ropa llevo?', a: 'Ropa cómoda que permita dejar al descubierto la zona a tratar. Si es la pierna, mejor un pantalón corto; si es la espalda, puedes quedarte en ropa interior o con una camiseta de tirantes.' },
+  { q: '¿Cuántas sesiones voy a necesitar?', a: 'Depende de lo que tengas y de cuánto tiempo lleves con ello. En la primera sesión te damos una idea y la ajustamos según cómo respondas.' },
+];
+const resena = porTema('porque')[3];
+---
+<Base
+  title="Tratamientos de fisioterapia en Basauri | Gure Fisioa"
+  description="Terapia manual, osteopatía, punción seca, ecógrafo, RPG, suelo pélvico, deportiva y rehabilitación. Qué usamos en Gure Fisioa (Basauri) y por qué lo elegimos."
+  path={path}
+  crumbs={crumbs}
+  pageType="MedicalWebPage"
+  schema={[terapiaNode(path, 'Fisioterapia', 'PhysicalTherapy'), faqNode(path, faqs)]}
+>
+  <PageHero
+    crumbs={crumbs}
+    h1="Tratamientos de fisioterapia en Basauri"
+    titular="Ninguna técnica *porque sí*"
+    entradilla="Terapia manual, osteopatía, punción seca, ecógrafo, ejercicio. Elegimos después de explorarte, y te explicamos por qué esa y no otra."
+    foto={asier}
+    fotoAlt="Asier Gutiérrez, fisioterapeuta y fundador de Gure Fisioa, junto a sus títulos en la clínica"
+    fotoPos="42% 40%"
+    wa="Hola, quería preguntar por un tratamiento de fisioterapia en Gure Fisioa."
+  />
+
+  <section class="seccion banda--blanco" aria-labelledby="trat-t">
+    <div class="contenedor">
+      <h2 id="trat-t" class="t-1 trat__titulo" data-palabras>Lo que <em>tratamos</em>, uno por uno.</h2>
+      <ul class="trat">
+        {
+          fisio.map((s, i) => (
+            <li class:list={['trat__item', { 'trat__item--foto': s.foto, 'trat__item--ancho': i === 0 }]} data-revela style={`--i:${i % 3}`}>
+              <a href={`/${s.slug}/`}>
+                {s.foto && (
+                  <div class="trat__foto">
+                    <Image src={s.foto} alt="" widths={[400, 640, 900]} sizes="(max-width: 760px) 92vw, 33vw" style={`object-position:${s.fotoPos ?? '50% 50%'}`} />
+                  </div>
+                )}
+                <div class="trat__texto">
+                  <h3 class="t-3">{s.nombre}</h3>
+                  <p class="t-s">{s.entradilla.split('. ')[0]}.</p>
+                  <span class="trat__flecha" aria-hidden="true">
+                    <Icono nombre="arrow-up-right" />
+                  </span>
+                </div>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="seccion banda--tinta" aria-labelledby="tec-t">
+    <div class="contenedor tec">
+      <div class="tec__lado">
+        <h2 id="tec-t" class="t-1" data-palabras>Y en la <em>camilla</em>.</h2>
+        <p class="t-lead t-2o">Las técnicas con las que trabajamos dentro de la sesión, además de las de arriba.</p>
+        <div class="foto tec__foto" data-revela>
+          <Image src={ventosas} alt="Tratamiento con ventosas sobre la espalda tatuada de un paciente en Gure Fisioa" widths={[480, 720, 960]} sizes="(max-width: 900px) 92vw, 36vw" data-paralaje="8" />
+        </div>
+      </div>
+      <dl class="tec__lista">
+        {
+          tecnicas.map((t, i) => (
+            <div data-revela style={`--i:${i % 3}`}>
+              <dt class="t-3">{t.t}</dt>
+              <dd class="t-2o">{t.d}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section class="seccion banda--blanco">
+    <div class="contenedor cita-fila">
+      <Cita r={resena} />
+      <div class="cita-fila__manos" aria-hidden="true"><Manos /></div>
+    </div>
+  </section>
+
+  <Preguntas faqs={faqs} />
+  <Relacionados
+    titulo="Por dónde seguir"
+    items={[
+      { href: '/que-tratamos/', titulo: 'Qué tratamos', texto: 'Busca por la zona que te duele: espalda, cuello, rodilla, tobillo…' },
+      { href: '/equipo/', titulo: 'Quién te trata', texto: 'Cinco fisios, una psicóloga, un entrenador y Laura en recepción.' },
+      { href: '/opiniones/', titulo: 'Lo que dicen', texto: '5,0 en Google con 375 reseñas.' },
+    ]}
+  />
+</Base>
+
+<style>
+  .trat__titulo {
+    max-width: 13ch;
+    margin-bottom: clamp(36px, 4vw, 64px);
+  }
+  .trat {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .trat__item a {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border-radius: var(--radio);
+    overflow: hidden;
+    background: var(--niebla);
+    text-decoration: none;
+    transition: background-color 0.4s var(--ease);
+  }
+  .trat__item a:hover {
+    background: var(--tinta);
+    color: var(--sobre-oscuro);
+  }
+  .trat__item--ancho {
+    grid-column: span 2;
+  }
+  .trat__item--ancho a {
+    flex-direction: row;
+  }
+  .trat__item--ancho .trat__foto {
+    flex: 1 1 55%;
+    aspect-ratio: auto;
+  }
+  .trat__foto {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+  }
+  .trat__foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.9s var(--ease);
+  }
+  .trat__item a:hover .trat__foto img {
+    transform: scale(1.04);
+  }
+  .trat__texto {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 26px 26px 28px;
+    min-height: 200px;
+  }
+  .trat__texto p {
+    color: var(--texto-2);
+    max-width: 34ch;
+  }
+  .trat__item a:hover .trat__texto p {
+    color: var(--sobre-oscuro-2);
+  }
+  .trat__flecha {
+    margin-top: auto;
+    align-self: flex-end;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--papel);
+    color: var(--tinta);
+    transition: transform 0.5s var(--ease);
+  }
+  .trat__item a:hover .trat__flecha {
+    background: var(--agua);
+    transform: rotate(45deg);
+  }
+  .tec {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(40px, 6vw, 112px);
+    align-items: start;
+  }
+  .tec__lado {
+    position: sticky;
+    top: 110px;
+    display: grid;
+    gap: 20px;
+  }
+  .tec__lado h2 {
+    max-width: 10ch;
+  }
+  .tec__foto {
+    margin-top: 16px;
+    aspect-ratio: 4 / 3;
+    background: var(--tinta-2);
+  }
+  .tec__lista {
+    display: grid;
+    gap: 0;
+  }
+  .tec__lista > div {
+    padding: 28px 0;
+    border-top: 1px solid var(--linea);
+  }
+  .tec__lista dd {
+    margin-top: 10px;
+    max-width: 52ch;
+  }
+  .cita-fila {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr);
+    gap: 48px;
+    align-items: center;
+  }
+  .cita-fila__manos {
+    color: var(--agua-osc);
+    max-width: 280px;
+    justify-self: end;
+    width: 100%;
+  }
+  @media (max-width: 1000px) {
+    .trat {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 900px) {
+    .tec {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .tec__lado {
+      position: static;
+    }
+  }
+  @media (max-width: 640px) {
+    .trat {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .trat__item--ancho {
+      grid-column: auto;
+    }
+    .trat__item--ancho a {
+      flex-direction: column;
+    }
+    .trat__item--ancho .trat__foto {
+      aspect-ratio: 16 / 10;
+    }
+    .cita-fila {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .cita-fila__manos {
+      justify-self: start;
+      max-width: 180px;
+    }
+  }
+</style>

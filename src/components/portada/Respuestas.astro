@@ -1,0 +1,138 @@
+---
+// 2 · 375 respuestas. La pregunta del héroe se contesta con los nombres que dan los pacientes en Google.
+import Icono from '../Icono.astro';
+import Cita from '../Cita.astro';
+import { NOMBRES, porTema } from '../../data/resenas';
+import { SITE } from '../../data/site';
+// sin reseñas de resultado en la portada: la hora, el porqué y el hueco
+const citas = [porTema('hora')[0], porTema('porque')[1], porTema('hueco')[0]];
+---
+<section class="resp seccion banda--blanco" aria-labelledby="resp-t">
+  <div class="contenedor">
+    <h2 id="resp-t" class="t-1 resp__titulo" data-palabras>La respuesta tiene <em>nombre</em>.</h2>
+  </div>
+
+  <div class="marquesina" aria-hidden="true" data-marquesina>
+    <div class="marquesina__pista">
+      {
+        [0, 1].map(() => (
+          <ul>
+            {NOMBRES.map((n, i) => (
+              <li class:list={{ hueco: i % 2 === 1 }}>{n}</li>
+            ))}
+          </ul>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="contenedor resp__cuerpo">
+    <div class="resp__dato" data-revela>
+      <p class="resp__nota"><span class="num">{SITE.google.nota}</span></p>
+      <div class="resp__estrellas" aria-hidden="true">
+        {[1, 2, 3, 4, 5].map(() => <Icono nombre="star" peso="fill" />)}
+      </div>
+      <p class="t-4"><span class="num" data-cuenta={SITE.google.total}>{SITE.google.total}</span> reseñas en Google.<br />Ninguna por debajo de cuatro estrellas.</p>
+      <p class="t-xs t-2o">Datos de {SITE.google.fecha}.</p>
+      <a class="enlace-flecha" href="/opiniones/">Leer lo que dicen <Icono nombre="arrow-up-right" /></a>
+    </div>
+    <div class="resp__citas">
+      {citas.map((r) => <Cita r={r} />)}
+    </div>
+  </div>
+</section>
+
+<style>
+  .resp {
+    overflow: hidden;
+  }
+  .resp__titulo {
+    max-width: 12ch;
+  }
+  .marquesina {
+    margin-block: clamp(40px, 6vw, 88px);
+    overflow: hidden;
+    user-select: none;
+  }
+  .marquesina__pista {
+    display: flex;
+    width: max-content;
+    animation: marquesina 38s linear infinite;
+  }
+  .marquesina ul {
+    display: flex;
+    gap: clamp(28px, 4vw, 64px);
+    padding-right: clamp(28px, 4vw, 64px);
+  }
+  .marquesina li {
+    font-size: clamp(3.4rem, 2rem + 7vw, 9.5rem);
+    font-weight: 300;
+    letter-spacing: -0.05em;
+    line-height: 1;
+    white-space: nowrap;
+    color: var(--texto);
+  }
+  .marquesina li.hueco {
+    color: transparent;
+    -webkit-text-stroke: 1.2px var(--agua-osc);
+    font-style: italic;
+  }
+  @keyframes marquesina {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquesina__pista {
+      animation: none;
+    }
+  }
+  .resp__cuerpo {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr);
+    gap: clamp(40px, 6vw, 112px);
+    align-items: start;
+  }
+  .resp__dato {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 32px;
+    border-radius: var(--radio);
+    background: var(--tinta);
+    color: var(--sobre-oscuro);
+    --texto-2: var(--sobre-oscuro-2);
+    --acento-texto: var(--agua-claro);
+  }
+  .resp__nota {
+    font-size: clamp(5rem, 3rem + 6vw, 8.5rem);
+    font-weight: 250;
+    letter-spacing: -0.06em;
+    line-height: 0.85;
+  }
+  .resp__estrellas {
+    display: flex;
+    gap: 4px;
+    color: var(--agua);
+  }
+  .resp__estrellas :global(.icono) {
+    width: 22px;
+    height: 22px;
+  }
+  .resp__citas {
+    display: grid;
+    gap: clamp(36px, 4vw, 56px);
+  }
+  .resp__citas :global(.cita:nth-child(2)) {
+    margin-left: clamp(0px, 8vw, 140px);
+  }
+  @media (max-width: 900px) {
+    .resp__cuerpo {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .resp__citas :global(.cita:nth-child(2)) {
+      margin-left: 0;
+    }
+  }
+</style>

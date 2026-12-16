@@ -1,0 +1,59 @@
+---
+// Preguntas frecuentes agrupadas. Todas las respuestas están en el HTML (FAQPage) y enlazan a la página que amplía.
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Preguntas from '../components/Preguntas.astro';
+import { faqNode } from '../lib/seo';
+
+const path = '/preguntas-frecuentes/';
+const crumbs = [{ name: 'Preguntas frecuentes', path }];
+const grupos = [
+  {
+    id: 'cita',
+    titulo: 'La cita',
+    faqs: [
+      { q: '¿Cómo pido cita?', a: 'Por teléfono o WhatsApp en el 607 35 17 24, de lunes a viernes de 9:00 a 21:00, o por correo en info@gurefisioa.com.' },
+      { q: '¿Puedo tener cita hoy mismo?', a: 'Depende del día. Si es urgente, dilo al llamar: Laura hace lo posible por encontrarte un hueco cuanto antes, a veces el mismo día.' },
+      { q: '¿Necesito un volante del médico?', a: 'No. Es fisioterapia privada y puedes venir directamente. Si tienes informes o pruebas, tráelos.' },
+      { q: '¿Abrís los sábados?', a: 'No. Abrimos de lunes a viernes, de 9:00 a 21:00, sin cerrar a mediodía.' },
+    ],
+  },
+  {
+    id: 'sesion',
+    titulo: 'La sesión',
+    faqs: [
+      { q: '¿Cuánto dura una sesión de fisioterapia?', a: 'Alrededor de una hora. La presoterapia dura unos 30 minutos.' },
+      { q: '¿Qué pasa en la primera sesión?', a: 'Te preguntamos qué te pasa y desde cuándo, te exploramos, empezamos el tratamiento y te explicamos qué tienes y qué puedes hacer en casa.' },
+      { q: '¿Qué ropa llevo?', a: 'Ropa cómoda que permita dejar al descubierto la zona a tratar.' },
+      { q: '¿Cuántas sesiones necesitaré?', a: 'Depende de lo que tengas y de cuánto tiempo lleves con ello. Te damos una idea en la primera sesión y la ajustamos según cómo respondas.' },
+    ],
+  },
+  {
+    id: 'otros',
+    titulo: 'Domicilio, idioma y lo demás',
+    faqs: [
+      { q: '¿Venís a casa?', a: 'Sí. Hacemos fisioterapia a domicilio en Basauri y alrededores: Etxebarri, Galdakao, Arrigorriaga, Ugao-Miraballes, Zaratamo y la zona de Bolueta y Otxarkoaga.' },
+      { q: '¿Atendéis en euskera?', a: 'Bai. Estamos en el programa municipal Euskaraz barra-barra, que garantiza la atención en euskera.' },
+      { q: '¿Tenéis psicología y nutrición?', a: 'Sí, en la misma clínica. Si tu caso lo necesita, los profesionales se coordinan.' },
+      { q: '¿Qué diferencia hay entre fisioterapeuta y osteópata?', a: 'La fisioterapia es una profesión sanitaria regulada, con grado universitario y colegiación. La osteopatía es una formación que muchos fisioterapeutas hacen para ampliar su terapia manual. En Gure Fisioa te trata siempre un fisioterapeuta.' },
+    ],
+  },
+];
+const todas = grupos.flatMap((g) => g.faqs);
+---
+<Base
+  title="Preguntas frecuentes sobre el fisio | Gure Fisioa Basauri"
+  description="Cuánto dura la sesión, si hace falta volante, cuántas sesiones necesitarás, si vamos a domicilio o si atendemos en euskera. Gure Fisioa, en Basauri."
+  path={path}
+  crumbs={crumbs}
+  schema={[faqNode(path, todas)]}
+>
+  <PageHero
+    crumbs={crumbs}
+    h1="Preguntas frecuentes"
+    titular="Lo que nos preguntáis *antes* de venir"
+    entradilla="Si no encuentras tu duda, llámanos o escríbenos por WhatsApp: la respuesta suele caber en un mensaje."
+    wa="Hola, tengo una duda antes de pedir cita en Gure Fisioa."
+  />
+  {grupos.map((g) => <Preguntas faqs={g.faqs} titulo={g.titulo} id={g.id} />)}
+</Base>

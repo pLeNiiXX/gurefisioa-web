@@ -1,0 +1,205 @@
+---
+// Orrialde bakarra euskaraz: portadaren laburpena. Webgunearen gainerakoa gaztelaniaz dago.
+import Base from '../../layouts/Base.astro';
+import Manos from '../../components/Manos.astro';
+import Icono from '../../components/Icono.astro';
+import { SITE, waLink } from '../../data/site';
+
+const zerbitzuak = [
+  ['/fisioterapia/', 'Fisioterapia eta eskuzko terapia'],
+  ['/osteopatia/', 'Osteopatia'],
+  ['/puncion-seca/', 'Orratz lehorra'],
+  ['/fisioterapia-deportiva/', 'Kirol fisioterapia'],
+  ['/suelo-pelvico/', 'Zoru pelbikoa'],
+  ['/atm-bruxismo/', 'Masailezurra (ATM) eta bruxismoa'],
+  ['/fisioterapia-ecoguiada/', 'Ekografia bidezko fisioterapia'],
+  ['/rehabilitacion/', 'Errehabilitazioa'],
+  ['/fisioterapia-a-domicilio/', 'Etxez etxeko fisioterapia'],
+  ['/presoterapia/', 'Presoterapia'],
+  ['/nutricion/', 'Nutrizioa'],
+  ['/psicologia/', 'Psikologia'],
+  ['/entrenamiento-personal/', 'Entrenatzaile pertsonala'],
+];
+---
+<Base
+  title="Fisioterapia Basaurin, euskaraz | Gure Fisioa"
+  description="Gure Fisioa: fisioterapia, osteopatia, nutrizioa eta psikologia Basaurin. Ordubeteko saioak eta arreta euskaraz. Astelehenetik ostiralera, 9:00-21:00."
+  path="/eu/"
+  lang="eu"
+  alternates={{ es: '/', eu: '/eu/' }}
+  ogImageAlt="Gure Fisioako fisioterapeuta batek paziente baten burua eskuekin eusten du"
+>
+  <section class="eu-hero banda--tinta">
+    <div class="contenedor eu-hero__dentro">
+      <div>
+        <h1>
+          <span class="antetitulo eu-hero__kicker">Fisioterapia Basaurin, euskaraz</span>
+          <span class="t-giga eu-hero__titular" data-palabras>Eta zu, nork <em>tratatzen</em> zaitu?</span>
+        </h1>
+        <p class="t-lead t-2o eu-hero__sub" data-revela>Ordubeteko saioak, eskuz, eta zergatik min ematen dizun azaltzen dizun norbait.</p>
+        <div class="eu-hero__acciones" data-revela style="--i:1">
+          <a class="boton boton--agua" href={SITE.telefonoHref} data-magnetico><Icono nombre="phone" /> Deitu: <span class="num">{SITE.telefono}</span></a>
+          <a class="boton boton--linea" href={waLink('Kaixo, hitzordua eskatu nahi nuke Gure Fisioan.')} target="_blank" rel="noopener"><Icono nombre="whatsapp-logo" /> Idatzi WhatsApp bidez</a>
+        </div>
+      </div>
+      <div class="eu-hero__manos" aria-hidden="true"><Manos trazar id="manos-eu" /></div>
+    </div>
+  </section>
+
+  <section class="seccion banda--blanco" aria-labelledby="eu-zer">
+    <div class="contenedor eu-bi">
+      <div>
+        <h2 id="eu-zer" class="t-2" data-palabras>Zer egiten <em>dugu</em></h2>
+        <p class="t-lead t-2o eu-bi__sarrera" data-revela>Fisioterapia, nutrizioa eta psikologia, teilatu beraren azpian. Euskaraz barra-barra programan gaude: euskaraz artatuko zaitugu.</p>
+        <p class="t-s t-2o" data-revela>Zerbitzuen orriak gaztelaniaz daude.</p>
+      </div>
+      <ul class="eu-zerb">
+        {
+          zerbitzuak.map(([href, izena], i) => (
+            <li data-revela style={`--i:${i % 3}`}>
+              <a href={href} hreflang="es">
+                <span>{izena}</span>
+                <Icono nombre="arrow-up-right" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="seccion banda--niebla" aria-labelledby="eu-historia">
+    <div class="contenedor estrecho eu-historia">
+      <h2 id="eu-historia" class="t-2" data-palabras>Oin txiki batzuekin <em>hasi</em> zen dena</h2>
+      <div class="texto t-lead" data-revela>
+        <p>Begiratu gure logoari: bihotz bat osatzen duten bi esku eta, barruan, haurtxo baten oin txikiak.</p>
+        <p>Gure Fisioa Laura eta Asierren alabarekin batera jaio zen. Harrezkero, ideia bera dugu: atetik sartzen dena etxean bezala senti dadila eta zer duen jakinda irten dadila.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion banda--blanco" aria-labelledby="eu-non">
+    <div class="contenedor eu-non">
+      <h2 id="eu-non" class="t-2" data-palabras>Non eta <em>noiz</em></h2>
+      <dl class="eu-non__datuak" data-revela>
+        <div><dt>Helbidea</dt><dd><a href={SITE.mapa} target="_blank" rel="noopener">Uribarri kalea 6, behea. 48970 Basauri</a><br /><span class="t-s t-2o">Arizgoiti auzoan, Basauri-Arizko anbulatorioaren ondoan.</span></dd></div>
+        <div><dt>Ordutegia</dt><dd>Astelehenetik ostiralera, <span class="num">9:00etatik 21:00etara</span></dd></div>
+        <div><dt>Telefonoa eta WhatsAppa</dt><dd><a class="num" href={SITE.telefonoHref}>{SITE.telefono}</a></dd></div>
+        <div><dt>Posta elektronikoa</dt><dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd></div>
+      </dl>
+      <p class="t-s t-2o"><a href="/" hreflang="es" lang="es">Leer en castellano</a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .eu-hero {
+    padding-top: clamp(140px, 14vw, 190px);
+    padding-bottom: clamp(64px, 8vw, 120px);
+  }
+  .eu-hero__dentro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+    gap: clamp(32px, 5vw, 88px);
+    align-items: end;
+  }
+  .eu-hero h1 {
+    font-weight: inherit;
+  }
+  .eu-hero__kicker {
+    display: flex;
+    margin-bottom: 20px;
+  }
+  .eu-hero__titular {
+    display: block;
+    max-width: 10ch;
+  }
+  .eu-hero__sub {
+    margin-top: 28px;
+  }
+  .eu-hero__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 36px;
+  }
+  .eu-hero__manos {
+    color: var(--agua-claro);
+    max-width: 380px;
+    width: 100%;
+    justify-self: end;
+  }
+  .eu-bi {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(40px, 6vw, 112px);
+    align-items: start;
+  }
+  .eu-bi > div {
+    display: grid;
+    gap: 20px;
+  }
+  .eu-zerb {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .eu-zerb a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 20px;
+    border-radius: 16px;
+    background: var(--niebla);
+    text-decoration: none;
+    font-weight: 600;
+    transition:
+      background-color 0.3s var(--ease),
+      color 0.3s var(--ease);
+  }
+  .eu-zerb a:hover {
+    background: var(--tinta);
+    color: var(--sobre-oscuro);
+  }
+  .eu-historia {
+    display: grid;
+    gap: 28px;
+  }
+  .eu-non {
+    display: grid;
+    gap: 32px;
+  }
+  .eu-non__datuak {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 40px;
+  }
+  .eu-non__datuak dt {
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--agua-osc);
+    margin-bottom: 6px;
+  }
+  .eu-non__datuak dd {
+    font-size: 1.125rem;
+  }
+  @media (max-width: 900px) {
+    .eu-hero__dentro,
+    .eu-bi {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .eu-hero__manos {
+      max-width: 220px;
+      justify-self: start;
+    }
+  }
+  @media (max-width: 560px) {
+    .eu-zerb,
+    .eu-non__datuak {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import Manos from '../components/Manos.astro';
+import Icono from '../components/Icono.astro';
+---
+<Base title="Página no encontrada | Gure Fisioa" description="Esta página no existe. Vuelve a la portada o pide cita en Gure Fisioa, fisioterapia en Basauri." path="/404/" noindex>
+  <section class="nf banda--tinta">
+    <div class="contenedor nf__dentro">
+      <div>
+        <p class="antetitulo">Error 404</p>
+        <h1 class="t-giga nf__t">Aquí no hay nada que <em>tratar</em>.</h1>
+        <p class="t-lead t-2o nf__p">La página que buscas no existe o ha cambiado de sitio. Lo demás sigue en su lugar.</p>
+        <div class="nf__acciones">
+          <a class="boton boton--agua" href="/">Ir a la portada <Icono nombre="arrow-right" /></a>
+          <a class="boton boton--linea" href="/fisioterapia/">Ver tratamientos</a>
+        </div>
+      </div>
+      <div class="nf__manos" aria-hidden="true"><Manos /></div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf {
+    min-height: 100svh;
+    display: grid;
+    align-items: center;
+    padding-block: 140px 80px;
+  }
+  .nf__dentro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+    gap: 48px;
+    align-items: center;
+  }
+  .nf__t {
+    max-width: 10ch;
+    margin: 20px 0 28px;
+  }
+  .nf__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+  }
+  .nf__manos {
+    color: var(--agua-claro);
+    max-width: 380px;
+    width: 100%;
+    justify-self: end;
+  }
+  @media (max-width: 860px) {
+    .nf__dentro {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .nf__manos {
+      max-width: 200px;
+      justify-self: start;
+      order: -1;
+    }
+  }
+</style>

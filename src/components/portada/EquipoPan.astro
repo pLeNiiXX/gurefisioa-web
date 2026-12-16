@@ -1,0 +1,164 @@
+---
+// 6 · Tienen nombre. El equipo en recorrido horizontal: en escritorio la sección se fija y las tarjetas pasan con el
+// scroll; en móvil (o sin JS) es un carrusel nativo que se desliza con el dedo.
+import { Image } from 'astro:assets';
+import Icono from '../Icono.astro';
+import { EQUIPO } from '../../data/equipo';
+---
+<section class="gente banda--blanco" aria-labelledby="gente-t" data-pan>
+  <div class="gente__fijo" data-pan-fijo>
+    <div class="contenedor gente__cabeza">
+      <h2 id="gente-t" class="t-1" data-palabras>Tienen <em>nombre</em>.</h2>
+      <p class="t-lead t-2o">Así, con su nombre, los citan sus pacientes en Google.</p>
+    </div>
+    <div class="gente__carril" data-pan-carril>
+      <ul class="gente__pista" data-pan-pista>
+        {
+          EQUIPO.map((p) => (
+            <li class="persona">
+              <a href={`/equipo/#${p.id}`} class="persona__enlace">
+                <div class="persona__foto">
+                  <Image src={p.foto} alt="" widths={[360, 540, 720]} sizes="(max-width: 760px) 72vw, 26vw" loading="lazy" />
+                </div>
+                <p class="persona__nombre t-3">
+                  {p.nombre}
+                  {p.apodo && <span class="persona__apodo">«{p.apodo}»</span>}
+                </p>
+                <p class="persona__rol t-xs">{p.rol}</p>
+                <p class="persona__linea t-s t-2o">{p.linea}</p>
+              </a>
+            </li>
+          ))
+        }
+        <li class="persona persona--fin">
+          <a href="/equipo/" class="persona__enlace persona__fin">
+            <span class="t-2">Conoce su historia</span>
+            <span class="persona__fin-flecha" aria-hidden="true">
+              <Icono nombre="arrow-right" />
+            </span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .gente {
+    padding-block: var(--sec);
+    overflow: clip;
+  }
+  .gente__cabeza {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 16px 40px;
+    margin-bottom: clamp(32px, 4vw, 56px);
+  }
+  .gente__cabeza p {
+    max-width: 30ch;
+  }
+  .gente__carril {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding-inline: var(--gutter);
+    scroll-padding-inline: var(--gutter);
+  }
+  .gente__carril::-webkit-scrollbar {
+    display: none;
+  }
+  .gente__pista {
+    display: flex;
+    gap: clamp(14px, 1.6vw, 24px);
+    width: max-content;
+    padding-bottom: 8px;
+  }
+  .persona {
+    width: clamp(240px, 24vw, 340px);
+    scroll-snap-align: start;
+  }
+  .persona__enlace {
+    display: block;
+    text-decoration: none;
+  }
+  .persona__foto {
+    aspect-ratio: 4 / 5;
+    border-radius: var(--radio);
+    overflow: hidden;
+    background: var(--niebla);
+  }
+  .persona__foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.9s var(--ease);
+  }
+  .persona__enlace:hover .persona__foto img {
+    transform: scale(1.04);
+  }
+  .persona__nombre {
+    margin-top: 18px;
+  }
+  .persona__apodo {
+    font-style: italic;
+    color: var(--agua-osc);
+    margin-left: 8px;
+  }
+  .persona__rol {
+    margin-top: 4px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--agua-osc);
+  }
+  .persona__linea {
+    margin-top: 10px;
+    max-width: 30ch;
+  }
+  .persona--fin {
+    display: flex;
+  }
+  .persona__fin {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    padding: 28px;
+    border-radius: var(--radio);
+    background: var(--tinta);
+    color: var(--sobre-oscuro);
+  }
+  .persona__fin-flecha {
+    align-self: flex-end;
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--agua);
+    color: var(--tinta);
+    transition: transform 0.5s var(--ease);
+  }
+  .persona__fin:hover .persona__fin-flecha {
+    transform: rotate(-45deg);
+  }
+
+  /* con JS en escritorio: recorrido horizontal fijado */
+  :global(.js) .gente--pan {
+    padding-block: 0;
+  }
+  :global(.js) .gente--pan .gente__fijo {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-block: 96px 56px;
+  }
+  :global(.js) .gente--pan .gente__carril {
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+</style>

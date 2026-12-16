@@ -1,0 +1,376 @@
+---
+// Cabecera en cápsula flotante: siempre oscura, así se lee igual sobre foto, sobre tinta y sobre blanco.
+// El mismo panel hace de desplegable de tratamientos en escritorio y de menú completo en móvil.
+import Logo from './Logo.astro';
+import Icono from './Icono.astro';
+import { SITE, NAV } from '../data/site';
+import { SERVICIOS } from '../data/servicios';
+import { DOLENCIAS } from '../data/dolencias';
+
+const actual = Astro.url.pathname;
+const fisio = SERVICIOS.filter((s) => s.grupo === 'fisioterapia');
+const mas = SERVICIOS.filter((s) => s.grupo === 'mas');
+const activo = (href: string) => (href === '/' ? actual === '/' : actual.startsWith(href));
+---
+<header class="cabecera" data-cabecera lang="es">
+  <div class="capsula">
+    <a class="marca" href="/" aria-label="Gure Fisioa, ir a la portada">
+      <Logo class="marca__logo" titulo="Gure Fisioa" enLinea />
+    </a>
+
+    <nav class="nav" aria-label="Principal">
+      <ul>
+        <li>
+          <button class="nav__boton" type="button" aria-expanded="false" aria-controls="panel" data-panel-boton>
+            Tratamientos <span class="nav__chev" aria-hidden="true"></span>
+          </button>
+          <a class="nav__sinjs" href="/fisioterapia/">Tratamientos</a>
+        </li>
+        {
+          NAV.slice(1).map((n) => (
+            <li>
+              <a href={n.href} aria-current={activo(n.href) ? 'page' : undefined}>
+                {n.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="acciones">
+      <a class="tel" href={SITE.telefonoHref} aria-label={`Llamar al ${SITE.telefono}`}>
+        <Icono nombre="phone" />
+        <span class="num">{SITE.telefono}</span>
+      </a>
+      <a class="boton boton--agua boton--pequeno" href="/cita/" data-magnetico>Pide cita</a>
+      <button class="menu-boton" type="button" aria-expanded="false" aria-controls="panel" data-panel-boton>
+        <span class="sr-only">Menú</span>
+        <span class="menu-boton__lineas" aria-hidden="true"></span>
+      </button>
+      <a class="menu-boton menu-boton--sinjs" href="#pie-nav"><span class="sr-only">Menú</span><span class="menu-boton__lineas" aria-hidden="true"></span></a>
+    </div>
+  </div>
+
+  <div class="panel" id="panel" data-panel inert>
+    <div class="panel__dentro">
+      <div class="panel__col panel__col--solo-movil">
+        <p class="panel__titulo">Gure Fisioa</p>
+        <ul class="panel__grande">
+          <li><a href="/">Inicio</a></li>
+          {NAV.slice(1).map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+          <li><a href="/preguntas-frecuentes/">Preguntas</a></li>
+          <li><a href="/cita/">Pide cita</a></li>
+        </ul>
+      </div>
+      <div class="panel__col">
+        <p class="panel__titulo">Fisioterapia</p>
+        <ul>
+          <li><a href="/fisioterapia/">Todos los tratamientos</a></li>
+          {fisio.map((s) => <li><a href={`/${s.slug}/`}>{s.nombre}</a></li>)}
+        </ul>
+      </div>
+      <div class="panel__col">
+        <p class="panel__titulo">Más que fisio</p>
+        <ul>
+          {mas.map((s) => <li><a href={`/${s.slug}/`}>{s.nombre}</a></li>)}
+        </ul>
+        <p class="panel__titulo panel__titulo--sep">¿Qué te duele?</p>
+        <ul>
+          {DOLENCIAS.map((d) => <li><a href={`/que-tratamos/${d.slug}/`}>{d.nombre}</a></li>)}
+          <li><a href="/que-tratamos/">Todo lo que tratamos</a></li>
+        </ul>
+      </div>
+      <div class="panel__col panel__col--contacto">
+        <p class="panel__titulo">Pide cita</p>
+        <a class="panel__tel num" href={SITE.telefonoHref}>{SITE.telefono}</a>
+        <p class="t-s t-2o">Lunes a viernes, de 9:00 a 21:00.<br />{SITE.calle}, {SITE.localidad}.</p>
+        <p class="t-s t-2o">Euskaraz ere bai. <a href="/eu/" hreflang="eu" lang="eu">Irakurri euskaraz</a></p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  .cabecera {
+    position: fixed;
+    inset: 12px 0 auto;
+    z-index: 50;
+    padding-inline: clamp(10px, 2vw, 24px);
+    pointer-events: none;
+    view-transition-name: cabecera;
+    transition: transform 0.55s var(--ease);
+  }
+  .cabecera.oculta:not(.abierta) {
+    transform: translateY(calc(-100% - 16px));
+  }
+  .capsula {
+    pointer-events: auto;
+    max-width: 1320px;
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 16px;
+    min-height: 64px;
+    padding: 8px 8px 8px 22px;
+    border-radius: var(--pildora);
+    background: rgb(11 22 20 / 0.74);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid rgb(238 244 242 / 0.1);
+    color: var(--sobre-oscuro);
+    box-shadow: 0 10px 40px rgb(5 12 11 / 0.18);
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .capsula {
+      background: var(--tinta);
+      backdrop-filter: none;
+    }
+  }
+  .marca {
+    display: block;
+    color: var(--sobre-oscuro);
+  }
+  .marca :global(.marca__logo) {
+    width: 108px;
+    height: auto;
+  }
+  .nav ul {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+  }
+  .nav a,
+  .nav__boton {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: var(--pildora);
+    font-weight: 550;
+    font-size: 0.975rem;
+    text-decoration: none;
+    color: var(--sobre-oscuro);
+    transition: background-color 0.3s var(--ease);
+  }
+  .nav a:hover,
+  .nav__boton:hover,
+  .nav__boton[aria-expanded='true'],
+  .nav a[aria-current='page'] {
+    background: rgb(238 244 242 / 0.08);
+  }
+  /* sin JavaScript: enlaces normales en lugar de botones que no harían nada */
+  .nav__sinjs,
+  .menu-boton--sinjs {
+    display: none !important;
+  }
+  :global(html:not(.js)) .nav__boton,
+  :global(html:not(.js)) .menu-boton:not(.menu-boton--sinjs) {
+    display: none !important;
+  }
+  :global(html:not(.js)) .nav__sinjs {
+    display: inline-flex !important;
+  }
+  @media (max-width: 940px) {
+    :global(html:not(.js)) .menu-boton--sinjs {
+      display: grid !important;
+    }
+  }
+  .nav__chev {
+    width: 7px;
+    height: 7px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform 0.35s var(--ease);
+  }
+  [aria-expanded='true'] > .nav__chev {
+    transform: translateY(1px) rotate(225deg);
+  }
+  .acciones {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tel {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-radius: var(--pildora);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  .tel:hover {
+    background: rgb(238 244 242 / 0.08);
+  }
+  .tel :global(.icono) {
+    width: 20px;
+    height: 20px;
+  }
+  .menu-boton {
+    display: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    place-items: center;
+    background: rgb(238 244 242 / 0.08);
+  }
+  .menu-boton__lineas,
+  .menu-boton__lineas::before {
+    display: block;
+    width: 18px;
+    height: 1.5px;
+    background: currentColor;
+    transition: transform 0.4s var(--ease);
+  }
+  .menu-boton__lineas {
+    position: relative;
+    transform: translateY(-3px);
+  }
+  .menu-boton__lineas::before {
+    content: '';
+    position: absolute;
+    top: 6px;
+  }
+  .menu-boton[aria-expanded='true'] .menu-boton__lineas {
+    transform: translateY(0) rotate(45deg);
+  }
+  .menu-boton[aria-expanded='true'] .menu-boton__lineas::before {
+    transform: translateY(-6px) rotate(-90deg);
+  }
+
+  /* panel */
+  .panel {
+    pointer-events: none;
+    max-width: 1320px;
+    margin: 10px auto 0;
+    border-radius: 28px;
+    background: var(--tinta);
+    color: var(--sobre-oscuro);
+    border: 1px solid rgb(238 244 242 / 0.1);
+    box-shadow: 0 30px 80px rgb(5 12 11 / 0.35);
+    opacity: 0;
+    transform: translateY(-12px) scale(0.985);
+    transform-origin: top center;
+    transition:
+      opacity 0.35s var(--ease),
+      transform 0.5s var(--ease),
+      visibility 0s linear 0.5s;
+    visibility: hidden;
+  }
+  .abierta .panel {
+    pointer-events: auto;
+    opacity: 1;
+    transform: none;
+    visibility: visible;
+    transition:
+      opacity 0.35s var(--ease),
+      transform 0.5s var(--ease),
+      visibility 0s;
+  }
+  .panel__dentro {
+    display: grid;
+    grid-template-columns: 1.1fr 1.1fr 1fr;
+    gap: 40px;
+    padding: 36px 40px 40px;
+    max-height: calc(100dvh - 110px);
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .panel__col--solo-movil {
+    display: none;
+  }
+  .panel__titulo {
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--agua-claro);
+    margin-bottom: 14px;
+  }
+  .panel__titulo--sep {
+    margin-top: 28px;
+  }
+  .panel ul a {
+    display: block;
+    padding: 6px 0;
+    font-size: 1.125rem;
+    font-weight: 450;
+    text-decoration: none;
+    color: var(--sobre-oscuro);
+    transition:
+      color 0.25s var(--ease),
+      transform 0.35s var(--ease);
+  }
+  .panel ul a:hover {
+    color: var(--agua-claro);
+    transform: translateX(4px);
+  }
+  .panel__col--contacto {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .panel__tel {
+    font-size: clamp(1.8rem, 2.6vw, 2.4rem);
+    font-weight: 330;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+  .panel__col--contacto a:not(.panel__tel) {
+    color: var(--agua-claro);
+  }
+
+  @media (max-width: 1100px) {
+    .tel .num {
+      display: none;
+    }
+  }
+  @media (max-width: 940px) {
+    .nav {
+      display: none;
+    }
+    .menu-boton {
+      display: grid;
+    }
+    .capsula {
+      grid-template-columns: 1fr auto;
+      padding-left: 18px;
+    }
+    .tel {
+      display: none;
+    }
+    .panel__dentro {
+      grid-template-columns: 1fr 1fr;
+      gap: 28px 24px;
+      padding: 28px 24px 32px;
+    }
+    .panel__col--solo-movil {
+      display: block;
+      grid-column: 1 / -1;
+    }
+    .panel__grande a {
+      font-size: clamp(1.8rem, 7vw, 2.4rem);
+      font-weight: 330;
+      letter-spacing: -0.02em;
+      padding: 4px 0;
+    }
+    .panel__col--contacto {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (max-width: 520px) {
+    .marca :global(.marca__logo) {
+      width: 92px;
+    }
+    .panel__dentro {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .acciones .boton {
+      padding: 0 16px;
+    }
+  }
+</style>

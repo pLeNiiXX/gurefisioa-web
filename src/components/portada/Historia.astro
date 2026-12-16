@@ -1,0 +1,61 @@
+---
+// 7 · Unos pies muy pequeños. La historia que su logo cuenta y su web no: Gure Fisioa nació a la vez que su hija.
+// El dibujo se traza solo mientras se lee la sección.
+import Manos from '../Manos.astro';
+import Icono from '../Icono.astro';
+---
+<section class="historia seccion banda--tinta" aria-labelledby="historia-t" data-manos-fijo>
+  <div class="contenedor historia__rejilla">
+    <div class="historia__dibujo">
+      <Manos trazar id="manos-historia" alt="Dibujo de línea del logo de Gure Fisioa: dos manos que forman un corazón alrededor de unos pies de bebé" />
+    </div>
+    <div class="historia__texto">
+      <h2 id="historia-t" class="t-1" data-palabras>Todo empezó con unos pies muy <em>pequeños</em>.</h2>
+      <div class="texto t-lead historia__parrafos" data-revela>
+        <p>Fíjate en nuestro logo: dos manos que forman un corazón y, dentro, los pies de un bebé.</p>
+        <p>Gure Fisioa nació a la vez que la hija de Laura y Asier. <em lang="eu">Gure</em> quiere decir «nuestro». Y desde el primer día la idea es la misma: que quien entra por la puerta de Uribarri 6 se sienta en casa y salga sabiendo qué le pasa.</p>
+      </div>
+      <a class="enlace-flecha historia__enlace" href="/equipo/" data-revela style="--i:1">Nuestra historia y el equipo <Icono nombre="arrow-up-right" /></a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .historia {
+    overflow: hidden;
+  }
+  .historia__rejilla {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(40px, 7vw, 128px);
+    align-items: center;
+  }
+  .historia__dibujo {
+    color: var(--agua-claro);
+    max-width: 560px;
+    width: 100%;
+    justify-self: center;
+  }
+  .historia__texto h2 {
+    max-width: 12ch;
+  }
+  .historia__parrafos {
+    margin-top: 32px;
+    color: var(--sobre-oscuro);
+  }
+  .historia__parrafos em {
+    color: var(--agua-claro);
+  }
+  .historia__enlace {
+    margin-top: 32px;
+  }
+  @media (max-width: 860px) {
+    .historia__rejilla {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .historia__dibujo {
+      max-width: 320px;
+      justify-self: start;
+    }
+  }
+</style>

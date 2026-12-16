@@ -1,0 +1,44 @@
+---
+import { getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Hero from '../components/portada/Hero.astro';
+import Respuestas from '../components/portada/Respuestas.astro';
+import LaHora from '../components/portada/LaHora.astro';
+import QueTeDuele from '../components/portada/QueTeDuele.astro';
+import Techo from '../components/portada/Techo.astro';
+import EquipoPan from '../components/portada/EquipoPan.astro';
+import Historia from '../components/portada/Historia.astro';
+import Donde from '../components/portada/Donde.astro';
+import posterH from '../assets/cine/cabecera-h.png';
+import posterV from '../assets/cine/cabecera-v.png';
+import { EQUIPO } from '../data/equipo';
+import { personaNode } from '../lib/seo';
+
+// el póster del vídeo es lo primero que se pinta: se precarga el de cada formato
+const ph = await getImage({ src: posterH, width: 1600, format: 'avif', quality: 60 });
+const pv = await getImage({ src: posterV, width: 720, format: 'avif', quality: 60 });
+---
+<Base
+  title="Fisioterapia y osteopatía en Basauri | Gure Fisioa"
+  description="Fisioterapia en Basauri: sesiones de una hora, con las manos y con ecógrafo. Osteopatía, punción seca, suelo pélvico, psicología y nutrición. 5,0 en Google."
+  path="/"
+  alternates={{ es: '/', eu: '/eu/' }}
+  schema={EQUIPO.map(personaNode)}
+  preload={[
+    { href: pv.src, media: '(max-width: 760px)' },
+    { href: ph.src, media: '(min-width: 761px)' },
+  ]}
+>
+  <Hero />
+  <Respuestas />
+  <LaHora />
+  <QueTeDuele />
+  <Techo />
+  <EquipoPan />
+  <Historia />
+  <Donde />
+</Base>
+
+<script>
+  import '../scripts/portada.ts';
+</script>
